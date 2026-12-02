@@ -126,7 +126,7 @@ class NewScreeningScreen : Fragment() {
 }
 
 @Composable
-private fun NewScreeningContent(
+internal fun NewScreeningContent(
     model: NewScreeningModel,
     now: () -> Instant,
     onEvent: (NewScreeningEvent) -> Unit,
@@ -320,7 +320,6 @@ private fun ResultView(saved: SavedScreening, clinicName: String, onDone: () -> 
     if (urgent) ChwBanner(guidance, BannerTone.DANGER) else Text(guidance)
   }
   ChwBanner(stringResource(R.string.chw_result_saved_on_phone), BannerTone.WARNING, Modifier.padding(8.dp))
-  if (!saved.protocolApproved) ChwBanner(stringResource(R.string.chw_draft_protocol_banner), BannerTone.WARNING, Modifier.padding(horizontal = 8.dp))
   FilledButton(onClick = onDone, modifier = Modifier.fillMaxWidth().padding(8.dp).testTag("chw_screening_done")) {
     Text(stringResource(R.string.chw_done))
   }

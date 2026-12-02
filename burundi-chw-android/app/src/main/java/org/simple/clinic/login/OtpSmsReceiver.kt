@@ -44,11 +44,12 @@ class OtpSmsReceiver : BroadcastReceiver() {
   @Inject
   lateinit var schedulersProvider: SchedulersProvider
 
-  init {
-    ClinicApp.appComponent.inject(this)
-  }
-
   override fun onReceive(context: Context, intent: Intent) {
+    // Injected here rather than in the constructor so the receiver can be instantiated before the
+    // app component exists (e.g. Robolectric registers manifest receivers at startup). Android
+    // creates a new receiver instance per broadcast, so behaviour is unchanged.
+    ClinicApp.appComponent.inject(this)
+
     val extras: Bundle = intent.extras!!
     val status = extras[SmsRetriever.EXTRA_STATUS] as Status
 

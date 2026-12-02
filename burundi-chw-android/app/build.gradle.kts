@@ -37,6 +37,11 @@ sentry {
 }
 
 android {
+  testOptions {
+    // Needed by the Robolectric/Roborazzi screenshot tests of the Burundi CHW screens.
+    unitTests.isIncludeAndroidResources = true
+  }
+
   namespace = "org.simple.clinic"
 
   val androidNdkVersion: String = project.property("androidNdkVersion") as String
@@ -422,6 +427,11 @@ dependencies {
   testImplementation(libs.truth)
 
   testImplementation(libs.kotlin.reflect)
+  testImplementation(libs.robolectric)
+  testImplementation(libs.roborazzi)
+  testImplementation(libs.roborazzi.compose)
+  testImplementation(platform(libs.androidx.compose.bom))
+  testImplementation(libs.androidx.compose.test.junit)
 
   /**
    * Android test dependencies
@@ -550,5 +560,12 @@ abstract class TransformGeneratedRoomDaoTask : DefaultTask() {
   fun run() {
     val rmg = RoomMetadataGenerator()
     rmg.run(projectDir, sourceSet.get(), reporterClassName.get())
+  }
+}
+
+// Burundi: `-PrecordChwScreenshots` writes PNGs of CHW screens to app/build/outputs/roborazzi.
+tasks.withType<Test>().configureEach {
+  if (project.hasProperty("recordChwScreenshots")) {
+    systemProperty("roborazzi.test.record", "true")
   }
 }

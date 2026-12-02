@@ -177,7 +177,7 @@ class ChwPatientScreen : Fragment() {
 }
 
 @Composable
-private fun ChwPatientContent(
+internal fun ChwPatientContent(
     state: ChwPatientState?,
     onBack: () -> Unit,
     onNewScreening: () -> Unit,

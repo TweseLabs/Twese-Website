@@ -186,7 +186,7 @@ private val sectionOrder = listOf(
 )
 
 @Composable
-private fun ChwHomeContent(
+internal fun ChwHomeContent(
     state: ChwHomeState?,
     onOpenPatient: (UUID) -> Unit,
     onDemoRole: (ChwRole?) -> Unit,

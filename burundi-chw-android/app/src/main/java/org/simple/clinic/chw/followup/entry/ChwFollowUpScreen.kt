@@ -203,7 +203,7 @@ class ChwFollowUpScreen : Fragment() {
 }
 
 @Composable
-private fun FollowUpContent(
+internal fun FollowUpContent(
     form: FollowUpForm,
     saving: Boolean,
     saved: Boolean,
