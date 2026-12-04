@@ -9,11 +9,16 @@ import retrofit2.http.POST
 import retrofit2.http.Query
 
 /**
- * SERVER-BLOCKED: these endpoints do not exist on simple-server today. They are specified in
- * docs/burundi/api-contract.md and docs/burundi/server-implementation.md. The calls are only made
- * when [org.simple.clinic.feature.Feature.BurundiChwServerSync] is enabled.
+ * Implemented by the Burundi fork of simple-server in `burundi-chw-server/`
+ * (controllers under app/controllers/api/v4/burundi/). Contract: docs/burundi/api-contract.md.
+ * The calls are only made when [org.simple.clinic.feature.Feature.BurundiChwServerSync] is enabled.
  */
 interface ChwSyncApi {
+
+  /** The caller's programme role, decided by the server. */
+  @Headers("X-Burundi-Chw-Api-Version: $CHW_API_VERSION")
+  @GET("v4/burundi/me")
+  fun me(): Call<ChwMeResponse>
 
   @Headers("X-Burundi-Chw-Api-Version: $CHW_API_VERSION")
   @POST("v4/burundi/screening_episodes/sync")

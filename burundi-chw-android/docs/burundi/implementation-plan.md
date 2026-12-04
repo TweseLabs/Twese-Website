@@ -13,7 +13,7 @@ but nothing leaves the phone; **Server-blocked**: needs the server changes in
 | Feature | Status | Where |
 |---|---|---|
 | Programme roles & permission table (CHW / clinician / coordinator / admin) | Android (UI gating + early refusal). Real enforcement **server-blocked** | `chw/access/` |
-| Role delivered by server | **Server-blocked**; debug builds can set a clearly labelled *demo* role | `ChwSession` |
+| Role delivered by server | **E2E** via `GET v4/burundi/me` (set by an admin on the server); debug builds can also set a labelled demo role | `ChwSession`, `ChwSync` |
 | CHW home tab: work queue (urgent, overdue, today, this week, awaiting confirmation, later), my-patients count, area/clinic, unsynced count | Android | `chw/home/ChwHomeScreen.kt`, `chw/queue/ChwWorkQueue.kt` |
 | Patient lookup / registration / QR BP Passport | E2E via **existing** Simple flows (unchanged) | Patients tab |
 | Community screening episode (consent, location, measurement instructions, 2 readings with timing, danger-sign checklist, special populations, triage result + guidance, saved-on-phone state) | Android, offline | `chw/screening/entry/` |
@@ -24,12 +24,13 @@ but nothing leaves the phone; **Server-blocked**: needs the server changes in
 | CHW patient view: screening history vs. clinic BP (provenance labelled), referrals with receipt state, next actions | Android | `chw/patient/` |
 | Follow-up contact (method, outcome, optional BP, danger signs, patient-reported medicine availability, side-effect concern, next date, short note) | Android | `chw/followup/entry/ChwFollowUpScreen.kt`, `FollowUpPlanner` |
 | Distinct missed-clinic / missed-CHW / unreachable / declined / transferred / lost categories | Android (logic + tests); not yet shown in UI | `FollowUpStatusClassifier` |
-| CHW cannot edit medication orders | Android (early refusal on `EditMedicinesScreen`); server rejection **server-blocked** | `drugs/selection/EditMedicinesScreen.kt` |
+| CHW cannot edit medication orders | **E2E**: app refuses on `EditMedicinesScreen`; server rejects CHW prescription writes | `EditMedicinesScreen.kt`, `api/v3/prescription_drugs_controller.rb` |
 | CHW cannot answer diagnosis questions in registration flow | **Pending** (Android) — the upstream `NewMedicalHistoryScreen` still asks "diagnosed with hypertension?" during registration | next slice |
-| Referral state machine (server-only "received", clinician-only accept/complete) | Android logic + tests; clinic side **server-blocked** | `ReferralStateMachine` |
-| Clinician acknowledgement / disposition UI | **Server-blocked** (no clinician actions are faked locally) | — |
-| Sync of CHW records (versioned payloads, idempotent upsert, id-scoped DONE, no overwrite of pending) | Android client implemented + tested against fakes; **off** until server exists | `chw/sync/` |
-| Area / CHW / patient assignments | Android tables + demo seeding in debug builds; server-authoritative sync **server-blocked** | `chw/area/` |
+| Referral sync CHW → server → clinician → CHW (received, accepted, completed with outcome; idempotent retries; server rejects CHW tampering) | **E2E**, proven by `ChwReferralServerSyncE2ETest` against a running local server | `chw/sync/`, `burundi-chw-server/` |
+| Clinician disposition logic on the phone | Android logic + tests (`ReferralDisposition`); **no clinician inbox screen yet** | `chw/referral/` |
+| Sync of screenings, tasks, contacts, assignments, areas | **E2E** (same server, same tests) | `chw/sync/`, `burundi-chw-server/` |
+| Patient ↔ CHW assignment confirmation by server | **E2E** (server activates when CHW has an active area) | `burundi-chw-server/` |
+| CHW task auto-close when clinic completes a referral | Not done: the CHW's urgent-check task stays open until the CHW records a follow-up | — |
 | Local purge of out-of-scope data (never deletes unsynced) | Android method; trigger **server-blocked** | `ChwRepository.purgeOutsideScope` |
 | Kirundi | Structure + review sheet; translations **pending** (English fallback) | `values-rn-rBI/`, `docs/burundi/translations/` |
 | Supervisor aggregate dashboard / indicators | Definitions only; **server-blocked** | `data-model.md` §Indicators |

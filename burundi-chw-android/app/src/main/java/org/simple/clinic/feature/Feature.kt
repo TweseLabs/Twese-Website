@@ -1,5 +1,7 @@
 package org.simple.clinic.feature
 
+import org.simple.clinic.BuildConfig
+
 enum class Feature(
     val enabledByDefault: Boolean,
     val remoteConfigKey: String = ""
@@ -40,8 +42,8 @@ enum class Feature(
   ChwWorkflows(true),
 
   /**
-   * SERVER-BLOCKED. Enables CHW record sync against the Burundi server endpoints specified in
-   * docs/burundi/api-contract.md. Keep disabled until a verified server implementation exists.
+   * CHW record sync with the Burundi server (burundi-chw-server/, api v1). Set per build with
+   * the Gradle property `burundiChwServerSync` (default true for this fork). Local only.
    */
-  BurundiChwServerSync(false),
+  BurundiChwServerSync(BuildConfig.BURUNDI_CHW_SERVER_SYNC),
 }

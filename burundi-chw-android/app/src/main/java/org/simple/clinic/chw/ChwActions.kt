@@ -8,6 +8,9 @@ import org.simple.clinic.chw.area.CommunityArea
 import org.simple.clinic.chw.followup.FollowUpPlanResult
 import org.simple.clinic.chw.followup.FollowUpPlanner
 import org.simple.clinic.chw.followup.FollowUpRequest
+import org.simple.clinic.chw.referral.ReferralDisposition
+import org.simple.clinic.chw.referral.ReferralStateMachine
+import org.simple.clinic.chw.referral.ReferralStatus
 import org.simple.clinic.chw.screening.PlanResult
 import org.simple.clinic.chw.screening.ScreeningClassifier
 import org.simple.clinic.chw.screening.ScreeningInput
@@ -108,6 +111,14 @@ class ChwActions @Inject constructor(
         openTasksForPatient = repository.openTasksForPatient(request.patientId)
     )
     if (result is FollowUpPlanResult.Planned) repository.saveFollowUp(result.plan)
+    return result
+  }
+
+  /** Clinician (or coordinator) changes a referral's status; validated locally and on the server. */
+  fun dispositionReferral(referralId: UUID, to: ReferralStatus, outcomeCode: String?): ReferralDisposition.Result {
+    val referral = repository.referral(referralId) ?: return ReferralDisposition.Result.Denied("Referral not found on this phone")
+    val result = ReferralDisposition.apply(referral, to, ReferralStateMachine.actorFor(session.role()), outcomeCode, Instant.now(utcClock))
+    if (result is ReferralDisposition.Result.Updated) repository.saveReferral(result.referral)
     return result
   }
 

@@ -98,6 +98,9 @@ android {
     buildConfigField("boolean", "DISABLE_SCREENSHOT", disableScreenshot)
     buildConfigField("boolean", "ALLOW_ROOTED_DEVICE", allowRootedDevice)
 
+    val burundiChwServerSync: String = (project.findProperty("burundiChwServerSync") as? String) ?: "true"
+    buildConfigField("boolean", "BURUNDI_CHW_SERVER_SYNC", burundiChwServerSync)
+
     ksp {
       arg("room.schemaLocation", "$projectDir/schemas")
       arg("room.incremental", "true")
@@ -568,4 +571,7 @@ tasks.withType<Test>().configureEach {
   if (project.hasProperty("recordChwScreenshots")) {
     systemProperty("roborazzi.test.record", "true")
   }
+  // Live-server E2E test (ChwReferralServerSyncE2ETest) runs only when these are given.
+  project.findProperty("burundiE2eConfig")?.let { systemProperty("burundi.e2e.config", it.toString()) }
+  project.findProperty("burundiE2eBaseUrl")?.let { systemProperty("burundi.e2e.baseUrl", it.toString()) }
 }

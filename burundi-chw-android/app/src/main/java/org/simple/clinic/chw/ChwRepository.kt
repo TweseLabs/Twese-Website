@@ -46,6 +46,12 @@ class ChwRepository @Inject constructor(
     }
   }
 
+  fun referral(id: UUID): Referral? = referralDao.getOne(id)
+
+  fun saveReferral(referral: Referral) {
+    referralDao.save(listOf(referral))
+  }
+
   fun currentAssignmentsForPatient(patientId: UUID): List<PatientChwAssignment> =
       patientAssignmentDao.currentForPatientImmediate(patientId)
 

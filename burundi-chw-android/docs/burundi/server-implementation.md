@@ -1,7 +1,11 @@
-# Server implementation request (simple-server) — NOT IMPLEMENTED
+# Server implementation (simple-server)
 
-The server repository was not supplied, so **no backend change exists**. This is a concrete change
-request for `simpledotorg/simple-server` (Rails), written after reading its current structure
+**Status update (2026-12-04): implemented** in `../../burundi-chw-server/` — see its `BURUNDI.md`
+for what was built, how it differs from this original request, how to run it, and what is still
+missing (admin UI, coordinator endpoints, medical-history diagnosis guard). The request below is kept
+as the design record.
+
+Original change request for `simpledotorg/simple-server` (Rails), written after reading its current structure
 (`app/controllers/api/v3/sync_controller.rb`, `concerns/api/v3/sync_to_user.rb`,
 `app/models/concerns/mergeable.rb`, `app/models/user.rb`). Run it on a Burundi fork with its own
 database; never against an existing Simple deployment.

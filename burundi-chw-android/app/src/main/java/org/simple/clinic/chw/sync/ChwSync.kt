@@ -2,6 +2,7 @@ package org.simple.clinic.chw.sync
 
 import android.content.SharedPreferences
 import org.simple.clinic.AppDatabase
+import org.simple.clinic.chw.access.ChwSession
 import org.simple.clinic.patient.SyncStatus
 import org.simple.clinic.storage.SharedPreferencesMode
 import org.simple.clinic.storage.SharedPreferencesMode.Mode.Default
@@ -13,16 +14,17 @@ import retrofit2.Call
 import javax.inject.Inject
 
 /**
- * Syncs CHW module records. Registered in [org.simple.clinic.sync.SyncModule] ONLY when
- * [org.simple.clinic.feature.Feature.BurundiChwServerSync] is enabled (off by default because
- * the server endpoints do not exist yet). While disabled, CHW records stay PENDING on the device
- * and the UI says "saved on this phone – not yet sent".
+ * Syncs CHW module records with the Burundi server. Registered in
+ * [org.simple.clinic.sync.SyncModule] only when [org.simple.clinic.feature.Feature.BurundiChwServerSync]
+ * is enabled. While disabled, CHW records stay PENDING on the device and the UI says
+ * "saved on this phone – not yet sent".
  */
 class ChwSync @Inject constructor(
     private val database: AppDatabase,
     private val api: ChwSyncApi,
     @SharedPreferencesMode(Default) private val sharedPreferences: SharedPreferences,
-    @SyncConfigType(SyncConfigType.Type.Frequent) private val config: SyncConfig
+    @SyncConfigType(SyncConfigType.Type.Frequent) private val config: SyncConfig,
+    private val chwSession: ChwSession
 ) : ModelSync {
 
   override val name: String = "BurundiChw"
@@ -35,6 +37,8 @@ class ChwSync @Inject constructor(
   }
 
   override fun pull() {
+    // Role first: it decides what the server will return and what the UI shows.
+    chwSession.setServerRole(api.me().body().role)
     channels().forEach { ChwSyncEngine.pull(it, config.pullBatchSize) }
   }
 

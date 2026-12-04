@@ -272,4 +272,10 @@ data class ChwPullResponse<P>(
     @Json(name = "process_token") val processToken: String
 )
 
+@JsonClass(generateAdapter = true)
+data class ChwMeResponse(
+    @Json(name = "id") val id: UUID,
+    @Json(name = "burundi_programme_role") val role: String?
+)
+
 const val CHW_API_VERSION = 1

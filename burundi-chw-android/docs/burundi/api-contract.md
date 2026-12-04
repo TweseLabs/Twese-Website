@@ -1,8 +1,9 @@
 # API contract — Burundi CHW sync, version 1
 
-Status: **specified and implemented on the Android client; NOT implemented on any server.**
-The client only calls these endpoints when `Feature.BurundiChwServerSync` is enabled (default
-`false`, no remote-config key). Client source: `app/src/main/java/org/simple/clinic/chw/sync/`.
+Status: **implemented on both sides and tested end to end against a local server** (synthetic data).
+Server: `../../burundi-chw-server/` (see its `BURUNDI.md`). Client: `app/src/main/java/org/simple/clinic/chw/sync/`.
+The client calls these endpoints when `Feature.BurundiChwServerSync` is on (Gradle property
+`burundiChwServerSync`, default `true` in this fork). Live test: `ChwReferralServerSyncE2ETest`.
 Round-trip JSON tests: `app/src/test/java/org/simple/clinic/chw/sync/ChwPayloadTest.kt`.
 
 Existing upstream endpoints and payloads are **unchanged**.
@@ -18,7 +19,11 @@ Existing upstream endpoints and payloads are **unchanged**.
   `updated_at` (stored server-side as `device_updated_at`), *except* that referral `status`
   transitions are validated against the state machine below; an invalid transition is returned as a
   validation error and the device marks that record `INVALID`.
-- Server stamps its own `received_at`/`created_at` (server) and keeps full status history.
+- Server stamps its own `received_at`/`created_at` (server) and keeps full status history
+  (`chw_referral_status_events`, append-only).
+- If any pushed record references a patient the server doesn't have yet, the request returns `409`
+  and stores nothing; the client keeps the records `PENDING` and retries on the next sync.
+- Pull process tokens are opaque keyset cursors over `(updated_at, id)`.
 - Enum values are snake_case codes. Unknown codes must be tolerated by both sides.
 - Pull: `GET …/sync?limit=N&process_token=T` → `{"records": [...], "process_token": "…"}`; the client
   pages until a page shorter than `limit` is returned.
@@ -89,14 +94,12 @@ Field names are the snake_case of the columns in [`data-model.md`](data-model.md
 definitions: `chw/sync/ChwPayloads.kt` (`ChwFollowUpTaskPayload` uses `task_type`;
 `ChwContactPayload` uses `contact_method`, `contact_outcome`, `reported_medicine_availability`).
 
-## User role (server-blocked)
+## User role
 
-Add to the existing logged-in-user payload `capabilities` object (today:
-`{"can_teleconsult": "yes|no"}`) a field `"burundi_programme_role": "chw|clinician|field_coordinator|program_admin"`.
-Client hook: `ChwSession.setServerRole(code)` — to be called from the user refresh path once the
-field exists (requires adding a nullable column to `LoggedInUser` in a later migration).
+`GET v4/burundi/me` → `{"id": "<uuid>", "burundi_programme_role": "chw|clinician|field_coordinator|program_admin|null"}`.
+`ChwSync.pull()` calls it first and stores the role with `ChwSession.setServerRole` (encrypted prefs).
 Missing/unknown role ⇒ client treats user as `legacy_clinic_user` (upstream behaviour, no CHW tab
-except in debug builds).
+except in debug builds). The role is set on the server by an admin.
 
 ## Feature negotiation
 
