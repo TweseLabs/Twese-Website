@@ -1,0 +1,540 @@
+so-ET:
+  date:
+    month_names: [~, "Janaayo ", "Febraayo ", "Maarso", "Abriil", "Maay", "Juun", "Julaay", "Agoosto", "Sebteember", "Oktoobar", "Noofember", "Diseember"]
+    abbr_month_names: [~, "Janaayo", "Febraayo", "Maarso", "Abriil", "Maay", "Juun", "Julaay", "Agoosto", "Sebteember", "Oktoober", "Noofember", "Diseember"]
+  today_str: "Maanta"
+  registration: "Isduwaan Gelin Cusub"
+  reset_password: "PIN-ka Cusboonaysii"
+  login:
+    error_messages:
+      unknown_user: "Ma garanayno magacaas isticmaala. Fadlan eeg oo ku celi."
+      invalid_otp: "OTP-gaagu isma laha. Markale isku day?"
+      expired_otp: "OTP-gaagu wuu dhacay. Mid cusub dalbo."
+      invalid_password: "Baaswoodhkaaga isma laha. Mar kale isku day?"
+      account_locked: "Xisaabtaada waa la xidhay %{minutes} daqiiqo ee soo socda. Fadlan sug oo isku day mar kale."
+  communications:
+    request_otp: "<#> %{otp} weeye koodhkaaga xaqiijinta ee Fudud\n%{app_signature}"
+    appointment_reminders:
+      sms: "Shaqaalaha %{facility_name} waxay ka fikirayaan adiga iyo caafimaadkaaga. Fadlan sii wad dawooyinka dhiikarka. Waxa aad ka qaadataa dawadaada xarunta kuugu dhaw."
+      whatsapp: "Shaqaalaha %{facility_name} waxay ka fikirayaan adiga iyo caafimaadkaaga. Fadlan sii wad dawooyinka dhiikarka. Waxa aad ka qaadataa dawadaada xarunta kuugu dhaw."
+    patient_request_otp: "<#> %{otp} weeye koodhkaaga xaqiijinta BP Passport\n%{app_signature}"
+  dashboard:
+    graphics:
+      graphics_title_html: "Maxaa ku dhacay <b>%{current_quarter_string}</b> ee %{patients_in_previous_quarter} bukaanada is duwaan geliyay intii lagu jiray <b>%{previous_quarter_string}</b>?"
+      report_name: "Warbixinta Kacsanaanta"
+      patients_controlled_in_quarter_html: "bukaanada uu boodday BP &lt;"
+      patients_uncontrolled_in_quarter_html: "bukaanada uu boodday BP &ge;"
+      patients_defaulted_in_quarter_html: "bukaanu mayna iman booqashada la socodka la filanayo"
+      new_patients_registered: "Is duwaan gelin cusub"
+      patients_called_for_followup: "La socodka bukaanka"
+  analytics:
+    page_title: "Isticmaalka Qiimaynta"
+    updated: "La cusboonaysiiyay: %{time}"
+    tap_sync: "Taabo \"Sync\" ee shaashada hore wixii macluumaad cusub ah."
+    registered: "Isduwaan geliyay"
+    follow_up: "La soco"
+    patient:
+      one: "bukaanada"
+      other: "bukaanada"
+    registered_patients: "Bukaanada duwaan gashan"
+    follow_up_patients: "La socodka bukaanka"
+    hypertension_controlled: "Kacsanaanta la xakameeyay"
+    hypertension_control_desc: "Imisa bukaan oo qaba kacsanaanta BP <140/90 3 bilood ee lasoo dhaafay?"
+    last_12_months: "12 bilood ee lasoo dhaafay"
+    achievements: "Guulaha"
+    hypertension_patients: "Bukaanada kacsan"
+    notes: "Qoraalo"
+    footer_note_1: "Macluumaadka waxaa loogu talo geley dhamaan hawsha %{facility_name}. Hadii macluumaadku uu wakhti hore ahaa, waxa aad taabataa linkga \"Sync pending\" ee shaashada hore."
+    thank_you: "Mahadsanid"
+    thank_you_note: "Waad ku mahadsan tahay dhamaan dagaalkaaga daawaynta bukaanka qaba dhiikarka. Shaqaadu waxay ka badbaadisaa nololo wadne xanuun iyo faalig."
+    definition: "Sharaxa"
+    registered_patients_desc: "Bukaanka waxaa ku duwaan geliyay Simple shaqaalaha xarunta. Bukaanka \"Xarunta uu doorbidaa\" waxay noqon kartaa xarun kasta."
+    follow_up_patients_desc: "Bukaanka qaba BP ama cabirka sonkorta dhiiga ee ay duwaan gelisay xaruntan. Tirada la socodka bukaanka kuma laha saamayn meesha uu bukaanku ka duwaan gashan yahay ama waxa ay tahay \"Xarunta Uu Doorbido\" bukaanku."
+    numerator: "La qaybiyo"
+    denominator: "Loo qaybiye"
+    hypertension_cohort_report: "Warbixinta kooxda dhiikarka"
+    hypertension_cohort_report_desc: "Warbixinaha kooxda waxaa ay muujisaa natiijada bukaanada cusub ee is duwaan geliyay ee qaba dhiikarka dhawrkooda bilood ee ugu horeeya ee daawaynta."
+    patients_with_controlled_bp: "Bukaanka booqday BP &lt;140/90"
+    patients_with_uncontrolled_bp: "Bukaanka booqday BP &ge;140/90"
+    patients_with_no_bp_measure: "Bukaanka aan qabin cabirka BP"
+    patients_with_missed_visits: "Bukaanada leh booqo la seegay"
+    registered_in: "ka duwaan gashan"
+    result_from_last_visit_in: "Natiijada booqashada ugu danbaysa"
+    no_patients: "Tirada bukaanka"
+    cohort_report_footnote_1: "Booqashooyinka la socodka ee ugu danbeeyay ee <em>xarun kasta</em> sadex bilood kadib is duwaan galinta."
+    cohort_report_footnote_2: "Dhamaan bukaanka kacsan waxaa lagu qoraa xarun, waxaa la qoraa sadexdii biloodba mar. Bukaanka dhintay waa laga reebaa."
+    cohort_report_footnote_3: "Hadii bukaanku uu leeyahay booqashooyin badan, waxaa loo isticmaalayaa BP ga ugu danbeeya si loo xisaabiyo BP ga xamayntiisa."
+    all_hypertension_and_diabetes: "Dhamaan dhiigarka iyo macaanka"
+    hypertension_controlled_numerator: "Bukaanka qabay BP <140/90 booqashadoodii ugu danbeeya ee<em>xarun kasta</em> 3 bilood ee lasoo dhaafay"
+    hypertension_controlled_denominator: "Bukaanka dhiikarka ee lagu qoray xaruntan, duwaan gashanaa wixii ka horeeyay 3 bilood ee u danbeeyay. Dhintay oo laga waayay bukaanka la socodka waa laga saaray."
+    hypertension: "Dhiikar"
+    diabetes: "Macaan"
+    all_time: "Wakhti kastaa"
+    genders:
+      all: "Dhamaan"
+      female: "Dhedig"
+      male: "Lab"
+      transgender: "Jinsiga Badalay"
+  help:
+    menu:
+      videos_html: Fiidyawyo
+      start_html: 1. Bilawga
+      register_html: "%{list_order_number}. Duwaan gelinta bukaanka"
+      search_html: "%{list_order_number}. Hel bukaanka saxda ah"
+      record_html: "%{list_order_number}. Duwaanka booqashada bukaanka"
+      overdue_html: "%{list_order_number}. La hadal bukaanka mudadu ka dhaaftay"
+      faq_html: Su'aalaha caamka ah
+    support:
+      heading_html: Dalbo kaalmo
+      contents_html: "Hadii aad qabto mushkilad ama su'aalo, fadlan waxa aad riixdaa badhanka si aad u hesho taageerada kooxdeena. Kooxdeena soo dhawaynta leh ayaa ku caawin doona."
+    bp_passport_app_summary:
+      new_html: CUSUB!
+      heading_html: App-ka bukaanadaada
+      contents_1_html: Bukaanadu waxay iminka ku duwaan gelin kartaa BP-gooda iyo sonkorta dhiigooda app fudud oo loo yaqaan app-ka "BP Passport".
+      contents_2_html: Ka dalbo bukaankaaga inuu qabto Google Play Store ama Apple App Store oo uu ku shubto app-ka "BP Passport".
+      learn_more_html: Wax ka badan ka oggow...
+    videos:
+      heading_html: Fiidyawyo tobobar ah
+      class:
+        heading_html: Qaado fasalka
+        contents_html: Daawo fasalka si aad u barato isticmaalka %{app_brand_name}.
+        training_videos_link_html: "Tobobar: Dhamaan Cutubyada"
+        training_videos_subtitle_html: "Qoraalka hoose ee Ingiriisiga Hindiga lagu turjubay 36:15"
+      chapters:
+        heading_html: Cutubyada fasalka
+        chapter_1_html: "1. Ku shub app-ka"
+        chapter_2_html: "2: Hordhac"
+        chapter_3_html: "3: Duwaan gelinta bukaanka"
+        chapter_4_html: "4: Baadhitaanka la socodka bukaanka"
+        chapter_5_html: "5: Hel bukaanka saxda ah"
+        chapter_6_html: "6: La hadal bukaanka mudadu ka dhaaftay"
+        chapter_7_html: "7: Waxyaabo muhiim ah oo uu leeyahay"
+        chapter_8_html: "8: Su'aalaha badanaa la iska waydiiyo (FAQ)"
+        chapter_9_html: "9: Sida loo heleyo kaalmo"
+        chapter_10_html: "10: Bilawga isticmaalka %{app_brand_name}"
+      teleconsultation:
+        heading_html: Tobobarka wada tashiga taleefanka
+        contents_html: "Hadii uu isticmaalkaagu u isticmaalo wada tashiga taleefanka %{app_brand_name}, tobobarkan adiga ayaa markaa laguugu talo geley."
+        english_video_link_html: Wada tashiga taleefanka iyada oo la isticmaalayao %{app_brand_name}
+        english_video_link_language_html: Ingiriisi
+        hindi_video_link_html: सिम्पल द्वारा टेली-मेडिसिन
+        hindi_video_link_language_html: Hindi
+      bp_passports:
+        heading_html: "BP Passports"
+        contents_html: Baro sida loo isticmaalo kaadhadhka BP Passports ama waraaqaha dhajiska BP Passports ee isbitaalkaaga.
+        video_link_html: Sida loo isticmaalo BP Passports
+        video_link_subtitle_html: Qoraalka hoose ee Ingiriisiga Hindiga lagu turjubay
+      film:
+        heading_html: Fillinka %{app_brand_name}
+        link_html: '<a href="https://www.youtube.com/watch?v=C26CoyeExmU">"Nolosha maalin ee %{app_brand_name}"</a> waxaa weeye filin gaaban oo muujinaya sida kaaliya caafimaad ee Bunjaab, Hindiya, ee isticmaala %{app_brand_name} si uu ugu daweeyo bukaanka qaba dhiikarka.'
+    start:
+      heading_html: Bilaabida
+      getting_started_video:
+        heading_html: Daawo fiidyaw
+        contents_html: Ku baro waxyaabaha aas aasiga ah ee %{app_brand_name} 5 daqiiqo gudaheed.
+      who_to_record:
+        heading_html: "Yaa ku duwaan geliya %{app_brand_name}?"
+        contents_1_html: Isticmaal %{app_brand_name} si aad u duwaan geliso <i>qof kasta oo qaba dhiikar</i> ama qaadanaya dawooyinka BP kacsan.
+        contents_2_html: Marka uu bukaanku kusoo laabto baadhitaanka la socodka ee isla bukaanka oo BP-ga cusub geli.
+      step_1:
+        label_html: Talaabada 1
+        heading_html: Qaab BP-ga bukaanka
+        contents_html: "Qaad BP-da saxda ah: cagaha dhulka yaal, ku noqo kursiga, lama qaadanayo."
+      step_2:
+        label_html: Talaabada 2
+        heading_html: Ku qor BP Passports
+        contents_html: "Hadii aad leedahay BP Passports, ku qor magaca bukaanka. Kadibna, sawir adiga oo isticmaalaya app-ka %{app_brand_name}."
+      step_3:
+        label_html: Talaabada 3
+        heading_html: Bukaanka duwaanka gashan
+        contents_html: "Hadii uu cusub yahay, duwaan geli bukaanka."
+      step_4:
+        label_html: Talaabada 4
+        heading_html: Geli BP-ga %{app_brand_name}
+        contents_html: <i>Lambarka ugu dhaw ha ku qorin</i> akhriska BP.
+      step_5:
+        label_html: Talaabada 5
+        heading_html: Geli dawooyinka
+        contents_html: Geli dawooyinka dhiikarka wakhtigan ee bukaanka.
+      step_6:
+        label_html: Talaabada 6
+        heading_html: Kaydi bukaanka
+        contents_html: "Guji <span class=\"code\">SAVE</span> oo u qabo balanta booqashada xigta bukaanka. Ku qor taariikhda BP Passport."
+      missed_visit:
+        label_html: Booqashada laga maqnaaday
+        heading_html: "Maxaa xiga?"
+        contents_html: "Hadii uu bukaanku ka maqnaado booqashadiisa, %{app_brand_name} waxay uu u diri doonaa fariin qoraal ah oo uu ku xasuusinayo intii soo laabto."
+      tip:
+        heading_html: Tilmaamo
+        contents_html: "Mar kasta waa inaad ku duwaan geliso bukaanada xarunta saxda ah. Shaashada hore, mar kasta waxa aad ka eegtaa xarunta xaga sare."
+    register:
+      heading_html: Duwaan geli bukaan
+      contents_html: "Waxaa jira laba dariiqo oo loo duwaan geliyo bukaanka cusub:"
+      option_1:
+        label_html: Ikhtiyaar 1
+        heading_html: Hadi aad leedahay BP Passports
+        step_1_html: Riix badhankan ku yaal shaashada hore
+        step_2_html: Qaado BP Passports <i>madhan</i> oo sawir koodhka QR.
+        step_3_html: Baadh magaca sadexan ee bukaanka
+        step_4_html: "Hadii aanad bukaanka ku arag natiijada baadhitaanka <span class=\"code\">U diwaan geli bukaan cusub ahaan.</span>."
+        step_5_html: Buuxi foomka duwaan gelinta.
+        step_6_html: La hadal bukaankaaga oo kadibna buuxi taariikhda caafimaadka.
+        step_7_html: "Duwaanka booqashada bukaanka, riix <span class=\"code\">Kaydi</span>."
+      option_2:
+        label_html: Ikhtiyaar 2
+        heading_html: Hadii <i>aanad</i> lahayn BP Passports
+        step_1_html: "Riix <span class=\"code\">Geli magaca bukaanka"
+        step_2_html: Geli magaca bukaanka oo sadexan.
+        step_3_html: "Hadii aanad bukaanka ku arag natiijada baadhitaanka <span class=\"code\">U diwaan geli bukaan cusub ahaan.</span>."
+        step_4_html: Buuxi foomka duwaan gelinta.
+        step_5_html: La hadal bukaankaaga oo kadibna buuxi taariikhda caafimaadka.
+        step_6_html: "Duwaanka booqashada bukaanka, riix <span class=\"code\">Kaydi</span>."
+      tips:
+        heading_html: Tilmaamo
+        tip_1_html: "Mar kasta waa inaad ku duwaan geliso bukaanada xarunta saxda ah. Shaashada hore, mar kasta waxa aad ka eegtaa xarunta xaga sare."
+        tip_2_html: Geli lambarka mobile-ka hadii aad karto!
+        tip_3_html: "Hadii aanad heli karin la socodka bukaanka, waa caadi inaad u duwaan geliso bukaan cusub ahaan."
+        tip_4_html: "Hadii bukaanku uu waayo BP Passport, fadlan sii mid cuusb. Bukaanku waxa uu yeelan karaa dhawr BP Passport, waxay dhamaan u shaqayn doonaan si sax ah."
+    search:
+      heading_html: Hel bukaanka saxda ah
+      find_patient:
+        heading_html: Sida loo helo bukaano
+        contents_html: "Marka aad bukaanka ku baadhayso magaca ama lambarka mobile-ka, waxaa muhiim ah in la dooro bukaanka saxda ah."
+      choose_patient:
+        heading_html: Dooro bukaanka <i>saxda</i> ah
+        contents_1_html: "Natiijada baadhitaanka, waxaa muhiim ah in laga doorbo bukaanka saxda ah. Mar kasta eeg:"
+        check_item_1_html: "<span class=\"code\">Magucu</span> wuu is leeyahay"
+        check_item_2_html: "<span class=\"code\">Da'du</span> way saxan tahay"
+        check_item_3_html: "<span class=\"code\">Cinwaanku</span> waa meesha uu bukaanku degan yahay"
+        check_item_4_html: "<span class=\"code\">Lambarka mobile-ku</span> wuu is leeyahay"
+        check_item_5_html: "<span class=\"code\">Taariikhda ugu danbeysay booqashadu</span> waxaa weeye maalinta bukaanku uu booqday isbitaalka."
+        contents_2_html: "Hadii bukaanka aan laga helin liiska bukaanada marka la baadho, fadlan u duwaan geli bukaan cusub ahaan."
+      tip:
+        heading_html: Tilmaamo
+        contents_html: "Hadii iskaanarka BP Passport aanu shaqaynaynin, waxa aad weli ku qori kartaa lambarka BP Passport %{app_brand_name} isla shaashada aad ku sawirto."
+    record:
+      heading_html: Duwaanka booqashada bukaanka
+      find_patient:
+        heading_html: "Marka kowaad, hel bukaanka"
+        contents_html: "Waxa aad u heli kartaa bukaanka laba dariiqo: sawir BP Passport-kiisa ama ku baadh bukaanka magaca ama lambarka mobile-ka."
+      record_info:
+        heading_html: Duwaanka BP iyo dawooyinka
+        step_1_html: "Shaashada guudmarka bukaanka, riix  <span class=\"code\">+&nbsp; Dhiikar</span>"
+        step_2_html: "Kadibna, ku dar dawooyinka dhiikarka bukaanka."
+        step_3_html: "Dooro dawada saxada ah iyo inta laga qaadanayo. Si aad dawada uga saarto, taabo xadiga oo dooro<span class=\"code\">Waxba</span>"
+        step_4_html: "Riix <span class=\"code\">Save</span> oo dooro taariikhda booqashada xigta. Ikhtiyaar: Waxa aad badali kartaa halka uu bukaanku booqanayo ee xigta adiga oo riixaya 'Change' hoos ee xarunta wakhtigan ee bukaanka."
+        step_5_html: Dhameeyay. Bukaanka booqashadiisa waa la kaydiyay.
+      medicine_refills:
+        heading_html: Dib qaadashada dawada
+        contents_html: "Hadii aad dib u qaadayso dawada wakhtigan ee bukaanka:"
+        step_1_html: "Shaashada guudmarka bukaanka, riix <span class=\"code\">+ Medicines</span>"
+        step_2_html: "Riix <span class=\"code\">Refill medicines</span>"
+        step_3_html: Dhameeyay!
+        english_video_link_html: Sida dib loogu qaado bukaanka dawooyinka
+        english_video_link_language_html: Ingiriisi
+        hindi_video_link_html: Sida dib loogu qaado bukaanka dawooyinka
+        hindi_video_link_language_html: Hindi
+      tips:
+        heading_html: Tilmaamo
+        tip_1_html: "Waxa aad dooran kartaa taariikhda xigta ee booqashada ee taariikhda ku taal adiga oo taabanaya<span class=\"code\">CHANGE</span> marka aad qabsanayso balanta."
+        tip_2_html: "Hadii aad doorato <span class=\"code\">MAYA IMINKA</span>, bukaanka uma qabanaysid balanta booqashada."
+        tip_3_html: "Waxa aad gelin kartaa BP booqashadii hore. U geli BP sida caadiga ah oo  <span class=\"code\">BADAL</span> taariikhda."
+    overdue:
+      heading_html: La hadal bukaanka mudadu ka dhaaftay
+      what_is_overdue:
+        heading_html: "Waa maxay \"Mudo dhaafin\"?"
+        contents_1_html: Bukaanku dhaafiyay mudadu waxaa weeye hadii aanad ku haynin duwaanka BP-ga taariikhda booqashadii ugu danbaysay.
+        contents_2_html: "Bukaanka xaga sare kaga jiira liisa bukaanada dhaafay wakhtiga, waxaa weeye kuwa ugu muhiimsan. Waxa aad bilawdaa inaad la hadasho bukaanka ugu sareeya liiska inta mudada soo dhaaftay."
+      calling:
+        heading_html: La hadalka bukaanka
+        contents_html: "Waxa aad la hadashaa bukaanka adiga oo gujinaya badhanka calaamada taleefanka. Waxa aad arki kartaa laba ikhtiyaar: <span class=\"code\">Taleefan caadi ah</span> iyo <span class=\"code\">Taleefan amaan ah</span>. Taleefanka \"Amaanka\" ah waxaa weeye bilaash oo waxa uu ka qarinayaa bukaanka lambarkaaga."
+      result_of_call:
+        heading_html: Calaamadi "natiijada taleefanka"
+        contents_html: "Fadlan calaamadi natiijada taleefanka kasta oo aad dirtay. Riix kaadhka bukaanka si aad u aragtid ikhtiyaarada soo socda:"
+        agreed_to_visit_html: "<span class=\"code\">Ogolaaday booqashada</span> hadii bukaanku uu kuu sheego inay u imanayaan booqashada la socodka."
+        remind_to_call_later_html: "<span class=\"code\">Xasuusinta inaad hadhaw la hadasho...</span> hadii aanu bukaanku sheegin wakhtiga ay u iman karaan booqashada la socodka ama aanu qaban taleefanka."
+        remove_from_overdue_list:
+          contents_html: "<span class=\"code\">Ka saar liiska dadka mudada dhaajiyay</span> hadii:"
+          condition_1_html: Bukaanku uu hore u booqday
+          condition_2_html: Bukaanku aanu ka jawaabin
+          condition_3_html: Lambarka taleefanku aanu shaqaynaynin
+          condition_4_html: U wareeji xarun kale
+          condition_5_html: U wareeji xarun caafimaad oo gaar loo leeyahay
+          condition_6_html: Dhintay
+    faq:
+      heading_html: Su'aalaha caamka ah
+      app_crash_question_html: "Maxaan samaynayaa hadii uu shaqayn waayo app-kaygu?"
+      app_crash_answer_html: "Marka hore waxa aad isku daydaa inaad dib u shido aaladaada. Hadii %{app_brand_name} uu shaqayn waayo oo aad hagaajina kari waydi, fadlan waxa aad qabataa shaashada <span class=\"help\">Help</span> oo la xidhiidh horjoogaha kooxda ama kooxdeena."
+      scan_not_working_question_html: "Iskaankii ayaan shaqaynaynin. Maxaan samaynayaa?"
+      scan_not_working_answer_html: "Geli lambarka BP Passport xaga hoose ee shaashada. Hadii mushkiladu ay sii jirto, dib u shid taleefanka. Hadii aanu weli shaqaynin, la xidhiidh horjoogahaaga."
+      udpate_app_question_html: "Sidee ayaan u cusboonaysiinayaa app-ka?"
+      udpate_app_answer_html: "Cusboonaysii app-ka adiga oo riixaya astaanka buuxinta oo kadibna gujinaya<span class=\"code\">Update</span>. Waa muhiim inuu kuugu jiro noocii ugu danbeeyay ee %{app_brand_name} aaladaada."
+      cant_find_followup_question_html: Waan waayay la socodka bukaanka
+      cant_find_followup_answer_html: "Mararka qaar way adag tahay in la helo la socodka bukaanka marka ayna lahayn BP Passport. Hadii, 5 daqiiqo kadib, aad waydo bukaanka, waxa aad u duwaan gelisaa bukaan cusub ahaan. Waa macquul in la isku daro duwaanka bukaanka mardanbe."
+      two_bp_passports_question_html: "Miyuu bukaanku yeelan karaa 2 BP Passport?"
+      two_bp_passports_answer_html: Haa. Bukaanku waxa uu yeelan karaa dhawr BP Passport. Dhamaan way u wada shaqaynayaan.
+      no_more_bp_passports_question_html: Waxa iga dhamaaday BP Passport.
+      no_more_bp_passports_answer_html: "Fadlan u sheeg horjoogahaaga inuu dalbado BP Passport, kahor inta ayna idinka dhamaan. Xasuusnaw, waxa aad ku duwaan gelin kartaa bukaanka xataa hadii aanay haysan BP Passport &#8212; waxa aad ku qori kartaa BP Passport mar danbe."
+      what_is_sync_question_html: "Waa maxay \"sync\"?"
+      what_is_sync_answer_html: "\"Sync\" waxa uu ku kaydiyaa macluumaadka serferka dhexe. Fadlan waxa aad xaqiijisaa in macluumaadkaagu uu ugu yaraan hal mar maalintii kaydsanto. Hadii aanad haysan internet wanaagsan, macluumaadkaagu waxay qaadan kartaa mudo inay sync garaysanto."
+      data_usage_question_html: "Internet intee le'eg ayuu isticmaalaa %{app_brand_name}?"
+      data_usage_answer_html: "%{app_brand_name} waxa uu isticmaalaa internet yar. Celcelis ahaan 20 MB ayuu isticmaalaa bishii."
+      access_my_info_question_html: "%{app_brand_name} ma geli karaa macluumaadkayga?"
+      access_my_info_answer_html: "%{app_brand_name} ma galo wax macluumaadka shakhsi ahaaneed ee taleefanka ama taableetkaaga ku jira."
+    bp_passport_app:
+      heading_html: BP Passport app
+      features:
+        heading_html: App bilaash ah oo bukaanka loogu talo geley
+        contents_html: "Bukaanka waxa ay sawiri karaan BP Passport warqada ah oo app-ku waxa uu muujinayaa cabirka wakhtigan iyo dawooyinka aad ku dartay isbitaalkaaga ama xaruntaada caafimaadku, oo aad ka arkaydaa taleefankaaga."
+        feature_1_html: Shaxda BP
+        feature_2_html: Shaxda sonkorta dhiiga
+        feature_3_html: Xasuusinta qaadashada dawooyinka
+        feature_4_html: Talada caafimaad
+        feature_5_html: "Bilaash, malaha xayaysiis"
+        learn_more_html: "Wax badan ka baro"
+      platforms:
+        headings_html: Apple iyo Android
+        contents_html: "U sheeg bukaankaaga inuu samaysto app-ka isaga oo ka baadhaya <span class=\"code\">BP Passsport</span> Google Play Store ama Apple App Store."
+        apple_app_store_html: Apple App Store
+        google_play_store_html: Google Play Store
+      languages:
+        heading_html: Luuqado
+        contents_html: "App-ka BP Passport waxaa lagu heli karaa:"
+        language_amharic_html: Amharic
+        language_bengali_html: Bengali
+        language_english_html: Ingiriisi
+        language_french_html: Faransiis
+        language_hindi_html: Hindi
+        language_kannada_html: Kannada
+        language_marathi_html: Marathi
+        language_oromo_html: Oromo
+        language_punjabi_html: Punjabi
+        language_spanish_html: Isbaanish
+        language_tamil_html: Tamil
+        language_telugu_html: Telugu
+        language_tigrinya_html: Tigrinya
+    privacy_policy_html: Xeerka Sirta
+    terms_of_service_html: Shuruudaha Adeega
+
+  progress_tab:
+    registrations_and_follow_ups_card:
+      title: "Isduwaan geli oo la soco"
+    daily_report_title: "Maalin walba"
+    monthly_report_title: "Bishii"
+    yearly_report_title: "Sanadkii"
+    hypertension_report_title: "Dhiikar"
+    diabetes_report_title: "Macaan"
+    report: "warbixin"
+    last_updated_at: "Markii ugu danbeeyay la cusboonaysiiyay %{date} markay ahayd %{time}"
+    coming_soon: "Dhawaan soo socda"
+    no_data_card:
+      title: "Warbixintu dhawaan ayay soo socotaa"
+      subtitle: "Waxa aad weli eegi kartaa warbixinaha hore"
+    update_required_card:
+      title: "Cusboonaysiin ayaa loo baahan yahay"
+      subtitle: "Cusboonaysii app-ka si aad u aragto warbixintan"
+    diagnoses:
+      all: "Dhamaan dhiigarka iyo macaanka"
+      hypertension: "Dhiikar"
+      diabetes: "Macaan"
+      hypertension_only: "Kaliya kacsanaanta"
+      diabetes_only: "Kaliya macaanka"
+      hypertension_and_diabetes: "Kacsanaan iyo macaan"
+    genders:
+      male: "Lab"
+      female: "Dhedig"
+      transgender: "Jinsiga Badalay"
+    period_card:
+      title: "Isduwaan geli oo la soco"
+    reports_card:
+      title: "Warbixino"
+      subtitle: "Sida %{facility_name} uga caawiso bukaanada daawayndooda dhiikarka iyo macaanka."
+    drug_stock_report_card:
+      title: "Warbixinta kaydka dawada"
+      subtitle: "Gudbi %{facility_name}warbixinta kaydka dawada ee %{period}."
+      button_title: "Geli kaydka dawada"
+    achievements_card:
+      title: "Guulaha"
+      follow_up_visits_section_title: "la soco %{visit_or_visits} la duubay"
+      visit:
+        one: "booqasho"
+        other: "Booqashooyin"
+      overdue_patients_section_title: "%{call_or_calls} ee bukaanka dhaafa"
+      call:
+        one: "Taleefano"
+        other: "Taleefano"
+      registered_patients_title: "duwaan gashan %{patient_or_patients}"
+      patient:
+        one: "Bukaan"
+        other: "Bukaan"
+    period_report:
+      registered_patients_card:
+        title: "Bukaanada duwaan gashan"
+        subtitle: "Bukaanku waxa uu ka duwaan gashan yahay %{facility_name}."
+      follow_up_patients_card:
+        title: "La socodka bukaanka"
+        subtitle: "Bukaanka hore looga qaaday BP, laga qaaday sonkorta dhiiga, balanta loo qabto, ama dawooyinkooda ka wada qaatay %{facility_name}."
+      follow_up_visits_card:
+        title: "Booqashada la socodka"
+        subtitle: "Booqashooyinka la socodka waxaa lagu duubaa %{facility_name}. Booqashada la socodka ee bukaanka laga qaaday BP, laga qaaday sonkorta dhiiga, loo qabtay balan, ama wada qaatay dawooyinka."
+      patients_initiated_on_treatment_card:
+        title: 'Halkee ayay taalaa xogta "daawaynta hore ee bukaanadu"?'
+        main_text: 'Isticmaal "Bukaanada duwaan gashan", waxay markasta lamid tahay "Bukaanka bilaabay daawaynta" bukaanada ka duwaan gashan %{app_brand_name}.'
+      more_patient_data_coming_soon_card:
+        title: "Xog dheeraad ah oo bukaanka ah ayaa soo socda"
+        main_text: "Xogta Duwaan gelinta iyo la socodka maalin walba waxaa oo loo jajabiyaa xanuunada iyo jinsiga dhawaan ayaa lagu darayaa"
+    diagnosis_report:
+      diagnosis_thresholds:
+        hypertension_controlled_short: "BP la xakameeyay"
+        hypertension_controlled_long: "BP <140/90"
+        diabetes_controlled_short: "Sonkorta dhiiga <200"
+        diabetes_controlled_long: "RBS/PPBS <200, FBS <126, ama HbA1c <7.0"
+        hypertension_uncontrolled_short: "BP lama maamulin"
+        hypertension_uncontrolled_long: "BP ≥140/90"
+        diabetes_uncontrolled_short: "Sonkorta dhiiga 200-299"
+        diabetes_uncontrolled_long: "RBS/PPBS 200-99, FBS 126-199, ama HbA1c 7.0-8.9"
+        diabetes_very_uncontrolled_short: "Sonkorta dhiiga ≥300"
+        diabetes_very_uncontrolled_long: "RBS/PPBS ≥300, FBS ≥200, ama HbA1c ≥9.0"
+        hypertension_visited_but_no_bp_taken_short: "Booqday laakiin lama qaadin BP"
+        hypertension_visited_but_no_bp_taken_long: "BP lama qaadin"
+        missed_visits_short: "Booqashooyinka laga maqnaa"
+        missed_visits_long: "ma jirto booqasho"
+      assigned_patients_card:
+        title: "Bukaanada saxeexay"
+        subtitle: "Bukaanka la filanayo inay la socdaan %{facility_name} si ay u helaan daawaynta %{diagnosis} ."
+        assigned_patients_breakdown:
+          registered_patients: "Bukaanada duwaan gashan"
+          transferred_in_patients: "Laga soo gudbiyay"
+          transferred_out_patients: "Loo gudbiyay"
+      total_registered_patients:
+        title: "Wadarta bukaanka duwaan gashan"
+        subtitle: "Dhamaan %{diagnosis} bukaanka ka duwaan gashan %{facility_name}."
+      monthly_follow_up_patients:
+        title: "La socodka bukaanka bil walba"
+        subtitle: "%{diagnosis} bukaanada laga qaaday BP, laga qaaday sonkorta dhiiga, balanta loo qabtay, ama dawooyinka ka wada qaatay %{facility_name} bisha."
+      patient_treatment_outcomes:
+        section_title: "Xaalada daawaynta bukaanka"
+        chart_tooltip: "%{number_of_patients} %{number_of_patient_or_patients} leh %{threshold} inta u dhaxaysa %{start_period} iyo %{end_period} ee %{number_of_registered_patients} %{number_of_registered_patient_or_patients} ka duwaan gashan ilaa %{registration_period}."
+        controlled_card:
+          subtitle: "%{diagnosis} bukaanada ka duwaan gashan%{facility_name} >3 bilood wax ka horeeya %{controlled_threshold} oo booqashadoodii ugu danbeeyay ay ahaayeen 3 bilood ee lasoo dhaafay dhaxdood."
+          help_tooltip:
+            numerator: "Bukaanka qabta %{controlled_threshold} ugu yaraan 3 bilood ee lasoo dhaafay gudahood booqday."
+            denominator: "%{diagnosis} bukaanada saxeexay %{facility_name}, is duwaan geliyay wixii ka horeeyay 3 bilood kahor. Bukaanka dhintay ee la waayay waxaa laga reebayaa la socodka."
+        uncontrolled_card:
+          subtitle: "%{diagnosis} bukaanada %{facility_name} laga duwaan geliyay >3 kahor %{uncontrolled_threshold} ee maray booqashadoodii ugu danbaysay 3 bilood ee lasoo dhaafay gudaheed."
+          help_tooltip:
+            numerator: "Bukaana qaba%{uncontrolled_threshold} booqashadoodii ugu danbaysay 3 bilood ee lasoo dhaafay gudaheed."
+            denominator: "%{diagnosis} bukaanada saxeexay %{facility_name}, is duwaan geliyay wixii ka horeeyay 3 bilood kahor. Bukaanka dhintay ee la waayay waxaa laga reebayaa la socodka."
+        very_uncontrolled_card:
+          subtitle: "Bukaanka qaba macaanka %{facility_name} laga duwaan geliyay >3 bilood kahor %{very_uncontrolled_threshold} ee maray booqashadoodii ugu danbeeyay 3 dii bilood ee lasoo dhaafay dhaxdeeda."
+          help_tooltip:
+            numerator: "Bukaanada qaba macaanka %{very_uncontrolled_threshold} ee maray booqashadoodii ugu danbeeyay 3 bilood ee lasoo dhaafay dhaxdeeda."
+            denominator: "Bukaanka qaba macaanka ee axeexay %{facility_name}, is duwaan geliyay kahor 3 bilood ee lasoo dhaafay. Bukaanada dhintay iyo kuwa la waayay waa laga reebayaa la socodka."
+        missed_visits_card:
+          subtitle: "%{diagnosis} bukaanada %{facility_name} is duwaan geliyay >3 bilood kahor ee aan yeelan wax booqasho ah 3 bilood ee lasoo dhaafay."
+          help_tooltip:
+            numerator: "%{diagnosis} bukaanka aan marin booqasho 3 bilood ee lasoo dhaafay."
+            denominator: "%{diagnosis} bukaanada saxeexay %{facility_name}, is duwaan geliyay wixii ka horeeyay 3 bilood kahor. Bukaanka dhintay ee la waayay waxaa laga reebayaa la socodka."
+      drug_stock_report:
+        section_title: "Warbixinta kaydka dawada"
+        card_subtitle: "%{number_of_days} %{day_or_days} oo kiniin ayaa la hayaa"
+      cohort_report:
+        section_title: "Warbixinaha kooxda"
+        card_title: "Warbixinaha kooxda sadexdii bilood"
+        card_subtitle: "Natiijada dhamaan duwaanada la saxeexay ee bukaanak dhiikarka ee booqashadooda sadexdii bilood ee la socodka ee sadexda bilood ee soo socda."
+        cohort_title: "Natiijada booqashada ugu danbaysay%{period}"
+        cohort_subtitle: "%{number_of_patients} %{patient_or_patients} ka duwaan gashan %{registration_period}"
+        cohort_bar_tooltip: "%{total_patients} %{patient_or_patients} leh %{threshold}"
+  questionnaire_layout:
+    male: "Lab"
+    female: "Dhedig"
+    transgender: "Jinsiga Badalay"
+    total: "Wadarta"
+    yes_lc: "Haa"
+    no_lc: "Maya"
+    comments: "Faallooyinka"
+    instruction_1: "Banee haddii aanad garanayn qadarka"
+    instruction_2: 'Geli "0" Haddii alaabtu dhammaatay'
+  monthly_screening_report:
+    htn_and_dm_screening: "BAADHITAANKA HTN & DM"
+    # Ethiopia
+    total_bp: "Wadarta baadhitaanka BP la sameeyay"
+    total_bs: "Wadarta baadhitaanka sonkorta dhiiga la sameeyay"
+    new_raised_cases: "XAALADAHA CUSUB EE LA SOO QAADAY"
+    total_bp_raised: "Wadarta BP sare u kacay"
+    total_bs_raised: "Wadarta xaaladaha BS sare u kacay"
+    total_bp_raised_ncd_linked: "Wadarta xaaladaha BP sare u kacay ee ku xidhan rugta NDC"
+    total_bs_raised_ncd_linked: "Wadarta xaaladaha BS sare u kacay ee ku xidhan rugta NDC"
+    diagnosed_cases: "XAALADAHA LA AQOONSADAY"
+    total_htn_diagnosed: "Wadarta HTN ee la Aqoonsaday"
+    total_dm_diagnosed: "Wadarta DM ee la Aqoonsaday"
+    cervical_cancer_uc: "KANSARKA ILMA GALEENKA"
+    total_women_screened_cervical: "Wadarta haweenka laga baadhay Kansarka Ilma galeenka"
+    total_women_treated_cervical: "Wadarta haweenka laga daweeyay Kansarka Ilma galeenka"
+    total_women_followup_cervical: "Wadarta haweenka lala socday 1 sano ka dib"
+    # India
+    monthly_opd_visits_gt_30: "Booqashooyinka bilaha ah ee OPD ee dadka waa wayns  > 30 sano jirka ah"
+    monthly_opd_visits_gt_18: "Booqashooyinka OPO ee dadka waa wayns >18 sano jirka"
+    outpatient_department_visits: "Booqashooyinka waaxda bukaan socodka"
+    total_bp_checks: "Wadarta baadhitaanka BP la sameeyay"
+    total_blood_sugar_checks: "Wadarta baadhitaanka dhiiga sonkorta la sameeyay"
+    new_suspected_individuals: "SHAKHSIYAADKA CUSUB EE LAGA SHAKISAN YAHAY"
+    new_suspected_individuals_htn: "HTN"
+    new_suspected_individuals_dm: "DM"
+    new_suspected_individuals_htn_and_dm: "HTN+DM (labbadaba)"
+    diagnosed_cases_on_follow_up: "XAALADAHA BAADHITAANKA LA SOCODKA AH"
+    diagnosed_cases_on_follow_up_htn: "Bukaanada HTN ee leh booqashada la socodka ah"
+    diagnosed_cases_on_follow_up_dm: "Bukaanada DM ee leh booqashada la socodka ah"
+    diagnosed_cases_on_follow_up_htn_and_dm: "HTN+DM (labbadaba) bukaanada la socodka ah ee leh booqashada la socodka"
+    cancer_screening: "BAADHITAANKA KANSARKA"
+    total_cancer_screening_oral: "Wadarta baadhitaanka kansarka afka la sameeyay"
+    total_cancer_screening_breast: "Wadarta baadhitaanka kansarka naaska la sameeyay"
+    total_cancer_screening_cervical: "Wadarta baadhitaanka kansarka dhuunta ilma galeenka la sameeyay"
+    oral_cancer: "Kansarka afka"
+    breast_cancer: "Kansarka naaska"
+    cervical_cancer: "Kansarka dhuunta ilma galeenka"
+  monthly_supplies_report:
+    instruction_1: "Geli saadka ku hadhaya laabta dhammaadka bil kasta"
+    stock_on_hand: "Alaabta la hayo"
+    stock_on_hand_uc: "ALAABTA LA HAYO"
+    working_equipments: "QALABKA SHAQAYNAYA"
+    glucose_strips: "Liidadka baadhida Guluukoosta Dhiiga"
+    total_working_condition: "Wadarta xaaladaha shaqada"
+    # Bangladesh
+    patient_books: "Buuggaagta bukaanka"
+    available_bp_monitors_arm_in: "Wadarta mashiinada BP la heli karo (arm-in)"
+    functioning_bp_monitors_arm_in: "Mashiinada BP shaqaynaya (gacanta la geliyo)"
+    available_bp_monitors_handheld: "Wadarta mashiinada BP la heli karo (gacanta lagu hayo)"
+    functioning_bp_monitors_handheld: "Mashiinada BP shaqaynaya (gacanta la geliyo)"
+    available_blood_glucose_monitors: "Wdarta mashiinada Guluukoosta dhiiga la heli karo"
+    functioning_blood_glucose_monitors: "Mishiinada Guluukoosta Dhiiga shaqaynaya"
+    # Ethiopia
+    bp_monitor: "Mishiinka BP"
+    glucose_meter: "Qalabka qiyaasta guluukoosta"
+    stethoscope: "Qalabka dhegaysiga wadnaha"
+    height_weight_machine: "Mishiinka Qiyaasta Dhererka & Miisaanka"
+    waist_tape: "Qiyaasta fuudhka dhexda lagu wareejiyo"
+    # India
+    glucometer_strips: "Liidadka qalabka qiyaasta buluukoosta"
+    # Sri Lanka
+    equipment: "QALABKA"
+    available_bp_devices: "Wadarta qalabyada BP la heli karo"
+    functioning_bp_devices: "Qalabyada shaqaynaya ee BP"
+    available_phones: "Wadarta telefoonada Moobilka la heli karo"
+    functioning_phones: "Telefoonada Moobilka shaqaynaya"
+    drug_stock: "ALAABTA DAWADA AH"
+    drug_stock_losartan: "Dawo ku filan bisha xigta: Losartan"
+    drug_stock_amlodipine: "Dawo ku filan bisha xigta: Amlodipine"
+    drug_stock_hct: "Dawo ku filan bisha xigta: HCT (Hydrochlorathiazide)"
+    trained_staff: "SHAQAALAHA TABABARAN"
+    doctors_count: "Tirada Dhakhtarada imanaya rugta caafimaadka"
+    nurses_count: "Tirada Kalkaalisooyinka imanaya rugta caafimaadka"
+    pharmacists_count: "Tirada Farmasiiyada laga heli karo cusbitaalka"
+    drug_dispensers_count: "Tirada Bixiyayaasha dawada laga heli karo cusbitaalka"
+    others: "KUWA KALE"
+    television_functional: "Miyaa fariimaha waxbarashadda caafimaadka lagu soo bandhigaa xaga Rugta Caafimaadka iyaddoo la isticmaalayo shaashada telefeeshanka?"
+    wifi_functional: "Miyaa la heli karaa shabakada Wi-Fi?"
+  drug_stock_report:
+    instruction_1: "Gali tirada kiniinka taala dhamaadka bisha"
+    instruction_2: "Gali tirada kiniinka taala daawo kasta"
+    expiry_date: "Taariikhda Expire ka"

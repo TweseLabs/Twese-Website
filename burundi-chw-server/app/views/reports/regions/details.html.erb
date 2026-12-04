@@ -1,0 +1,32 @@
+<% content_for :title do %>
+ <%= @region.name %> | Details
+<% end %>
+
+<%= render "header", period_selector: false %>
+
+<% args = { data: @data, region: @region, period: @period } %>
+
+<div class="d-lg-flex flex-lg-wrap">
+  <%= render Dashboard::Hypertension::CoverageCardComponent.new(
+    region: @region,
+    data: @data,
+    period: @period,
+    current_admin: current_admin
+  ) %>
+
+  <%= render(Dashboard::Hypertension::LostToFollowUpComponent.new(args)) %>
+</div>
+<% if current_admin.feature_enabled?(:medications_dispensation) %>
+  <%= render Dashboard::MedicationDispensationComponent.new(data: @data, region: @region, period: @period) %>
+<% end %>
+
+<% if @region.facility_region? %>
+  <%= render "facility_details" %>
+<% else %>
+  <%= render(RegistrationsAndFollowUpsComponent.new(@region,
+    current_admin: current_admin,
+    repository: @repository,
+    current_period: @period)) %>
+<% end %>
+
+<%= render "details_footnotes" %>

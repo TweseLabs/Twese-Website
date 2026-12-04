@@ -1,0 +1,539 @@
+hi-IN:
+  date:
+    month_names: [~, "जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+    abbr_month_names: [~, "जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+  today_str: "आज"
+  registration: "नया पंजीकरण"
+  reset_password: "PIN रीसेट करें"
+  login:
+    error_messages:
+      unknown_user: "हम इस यूज़र को नहीं पहचानते। कृपया जांचें और फिर प्रयास करें।"
+      invalid_otp: "आपने सही OTP नहीं लिखा। फिर प्रयास करना चाहेंगे?"
+      expired_otp: "आपके OTP की समयसीमा समाप्त हो गई है। एक नए के लिए अनुरोध करें।"
+      invalid_password: "आपका पासवर्ड मेल नहीं खा रहा। फिर प्रयास करना चाहेंगे?"
+      account_locked: "आपका खाता अगले %{minutes} मिनटों के लिए लॉक कर दिया गया है। कृपया प्रतीक्षा करें और फिर से प्रयास करें।"
+  communications:
+    request_otp: "<#> %{otp} आपका सिम्पल कोड है\n%{app_signature}"
+    appointment_reminders:
+      sms: "%{facility_name} के हमारे कर्मचारी आपके और आपके दिल के स्वास्थ्य का ख्याल रख रहे हैं। कृपया अपने रक्तचाप की दवाइयाँ जारी रखें। नज़दीकी उप केंद्र से अपनी दवाई ले लें।"
+      whatsapp: "%{facility_name} के हमारे कर्मचारी आपके और आपके दिल के स्वास्थ्य का ख्याल रख रहे हैं। कृपया अपने रक्तचाप की दवाइयाँ जारी रखें। नज़दीकी उप केंद्र से अपनी दवाई ले लें।"
+    patient_request_otp: "<#> %{otp} आपका BP पासपोर्ट सत्यापन कोड है\n%{app_signature}"
+  dashboard:
+    graphics:
+      graphics_title_html: "<b>%{current_quarter_string}</b> के दौरान पंजीकृत %{patients_in_previous_quarter} मरीज़ों का <b>%{previous_quarter_string}</b> में क्या हुआ?"
+      report_name: "हाइपरटेंशन रिपोर्ट"
+      patients_controlled_in_quarter_html: "< बीपी के साथ आने वाले मरीज़"
+      patients_uncontrolled_in_quarter_html: "≥ बीपी के साथ आने वाले मरीज़"
+      patients_defaulted_in_quarter_html: "मरीज अपेक्षित फॉलो-अप विजिट के लिए उपस्थित नहीं हुए"
+      new_patients_registered: "नए पंजीकरण"
+      patients_called_for_followup: "रोगियों से फ़ॉलो-अप लें"
+  analytics:
+    page_title: "उपयोगकर्ता विश्लेषण"
+    updated: "अपडेट किया गया: %{time}"
+    tap_sync: "नए डेटा के लिए होम स्क्रीन पर \"सिंक\" पर टैप करें।"
+    registered: "रजिस्टर किए गए"
+    follow_up: "फ़ॉलो-अप लें"
+    patient:
+      one: "रोगी"
+      other: "रोगी"
+    registered_patients: "रजिस्टर किए गए रोगी"
+    follow_up_patients: "रोगियों से फ़ॉलो-अप लें"
+    hypertension_controlled: "हाइपरटेंशन नियंत्रित किया गया"
+    hypertension_control_desc: "पिछले 3 महीनों में, कितने रोगियों का हाइपरटेंशन बीपी <140/90 था?"
+    last_12_months: "पिछले 12 महीने"
+    achievements: "उपलब्धियां"
+    hypertension_patients: "हाइपरटेंशन के रोगी"
+    notes: "नोट"
+    footer_note_1: "%{facility_name} की सभी गतिविधि का डेटा है। अगर डेटा पुराना दिखाई दे रहा है, तो होम स्क्रीन पर \"लंबित को सिंक करें\" लिंक पर टैप करें।"
+    thank_you: "आपका धन्यवाद"
+    thank_you_note: "हाइपरटेंशन के रोगियों का उपचार करने में आपकी कड़ी मेहनत के लिए धन्यवाद। आपका काम, हृदयाघात और स्ट्रोक से लोगों का जीवन बचाता है।"
+    definition: "परिभाषा"
+    registered_patients_desc: "रोगी जिन्हें स्टाफ के द्वारा इस सुविधा में सिंपल में रेजिस्टर किया गया है। रोगी की \"पसंदीदा सुविधा\" कोई भी सुविधा हो सकती है।"
+    follow_up_patients_desc: "बीपी या ब्लड शुगर के माप वाले रोगियों को इस सुविधा में दर्ज किया जाता है। फ़ॉलो-अप रोगियों की गणना पर इस बात से कोई प्रभाव नहीं पड़ता कि रोगी को कहाँ रजिस्टर किया गया था या रोगी की \"पसंदीदा सुविधा\" क्या है।"
+    numerator: "अंश"
+    denominator: "हर"
+    hypertension_cohort_report: "हाइपरटेंशन कोहॉर्ट रिपोर्ट"
+    hypertension_cohort_report_desc: "कोहॉर्ट रिपोर्ट इलाज के शुरुआती कुछ महीनों में हाइपरटेंशन वाले नए रजिस्टर किए गए रोगियों का परिणाम दिखाती है।"
+    patients_with_controlled_bp: "बीपी &lt;140/90 के साथ रोगियों ने विज़िट किया"
+    patients_with_uncontrolled_bp: "बीपी &ge;140/90 के साथ रोगियों ने विज़िट किया"
+    patients_with_no_bp_measure: "जिन रोगियों का बीपी का माप नहीं है"
+    patients_with_missed_visits: "विजिट के लिए अनुपस्थित मरीज"
+    registered_in: "इसमें रजिस्टर किए गए"
+    result_from_last_visit_in: "इसमें पिछली विज़िट के परिणाम"
+    no_patients: "कोई रोगी नहीं"
+    cohort_report_footnote_1: "रेजिस्ट्रेशन के बाद तिमाही में किसी भी सुविधा में पिछली फ़ॉलो-अप विज़िट।"
+    cohort_report_footnote_2: "सभी हाइपरटेंशन रोगियों के लिए यह सुविधा निर्धारित की गई है, जो तिमाही में रजिस्टर की गई है। मृत रोगियों को बाहर रखा गया है।"
+    cohort_report_footnote_3: "अगर रोगी ने कई बार विज़िट किया है, उनके पिछले बीपी को बीपी के नियंत्रण के लिए उपयोग किया जाता है।"
+    all_hypertension_and_diabetes: "सभी हाइपरटेंशन और मधुमेह"
+    hypertension_controlled_numerator: "<em>किसी भी सुविधा</em> में पिछले 3 महीनों में, जिन रोगियों का कम से कम एक बीपी माप है। बिलकुल हाल में, जिस रोगी को विज़िट किया उनका बीपी&nbsp;&lt;140 और &lt;90 है।"
+    hypertension_controlled_denominator: "सभी रोगियों का हाइपरटेंशन के लिए निदान किया गया है जिनके पास यह सुविधा \"पसंदीदा सुविधा\" के रूप में है। उन रोगियों को बाहर रखा गया है जो बिलकुल हाल के 3 महीनो में रजिस्टर हुए थे, तो इस सुविधा से उनका बीपी नियंत्रण करने का मौका मिलता है।"
+    hypertension: "हाइपरटेंशन"
+    diabetes: "मधुमेह"
+    all_time: "हमेशा"
+    genders:
+      all: "सभी"
+      female: "महिला"
+      male: "पुरूष"
+      transgender: "ट्रांसजेंडर"
+  help:
+    menu:
+      videos_html: वीडियो
+      start_html: 1. आरंभ करना
+      register_html: "%{list_order_number}. रोगी को पंजीकृत करें"
+      search_html: "%{list_order_number}. सही रोगी को खोजें"
+      record_html: "%{list_order_number}. रोगी की विज़िट को रिकॉर्ड करें"
+      overdue_html: "%{list_order_number}. निर्धारित दिन पर नहीं आए रोगियों को कॉल करें"
+      faq_html: सामान्य सवाल
+    support:
+      heading_html: मदद पाने के लिए पूछें
+      contents_html: "अगर आपकी कोई समस्या है या आपके पास सवाल हैं, तो कृपया हमारे सहायता समूह के लिए बटन दबाएं। हमारी सहयोगी टीम आपकी मदद करेगी।"
+    bp_passport_app_summary:
+      new_html: नया!
+      heading_html: आपके रोगियों के लिए ऐप
+      contents_1_html: रोगी अब अपने बीपी और ब्लड शुगर को "बीपी पासपोर्ट" नामक एक सिंपल ऐप से चार्ट कर सकते हैं।
+      contents_2_html: अपने रोगियों को Google Play Store या Apple App Store पर जाने और "बीपी पासपोर्ट" ऐप इंस्टॉल करने के लिए कहें।
+      learn_more_html: अधिक जानें...
+    videos:
+      heading_html: प्रशिक्षण वीडियो
+      class:
+        heading_html: क्लास में शामिल हों
+        contents_html: सिंपल का उपयोग करना सीखने के लिए क्लास देखें।
+        training_videos_link_html: "प्रशिक्षण: सभी चैप्टर"
+        training_videos_subtitle_html: "हिंदी उपशीर्षकों के साथ अंग्रेज़ी 36:15"
+      chapters:
+        heading_html: क्लास चैप्टर
+        chapter_1_html: "1: ऐप इंस्टॉल करें"
+        chapter_2_html: "2: परिचय"
+        chapter_3_html: "3: रोगी को पंजीकृत करें"
+        chapter_4_html: "4: फ़ॉलो-अप रोगी की खोज करें"
+        chapter_5_html: "5: सही रोगी को खोजें"
+        chapter_6_html: "6: निर्धारित दिन पर नहीं आए रोगियों को कॉल करें"
+        chapter_7_html: "7: महत्वपूर्ण विशेषताएं"
+        chapter_8_html: "8: अक्सर पूछे जाने वाले प्रश्न"
+        chapter_9_html: "9: सहायता कैसे प्राप्त करें"
+        chapter_10_html: "10: सिंपल का उपयोग करना शुरू करें"
+      teleconsultation:
+        heading_html: टेली-परामर्श प्रशिक्षण
+        contents_html: "यदि आपका अस्पताल टेली-परामर्श के लिए सिंपल का उपयोग कर रहा है, तो यह प्रशिक्षण आपके लिए है।"
+        english_video_link_html: सिंपल के साथ टेली-परामर्श
+        english_video_link_language_html: अंग्रेज़ी
+        hindi_video_link_html: सिम्पल द्वारा टेली-मेडिसिन
+        hindi_video_link_language_html: हिंदी
+      bp_passports:
+        heading_html: "बीपी पासपोर्ट"
+        contents_html: अपने अस्पताल में बीपी पासपोर्ट कार्ड या बीपी पासपोर्ट स्टिकर का उपयोग करने के बारे में सीखें।
+        video_link_html: बीपी पासपोर्ट का उपयोग कैसे करें
+        video_link_subtitle_html: अंग्रेज़ी उपशीर्षकों के साथ हिंदी
+      film:
+        heading_html: सिंपल फ़िल्म
+        link_html: '<a href="https://www.youtube.com/watch?v=C26CoyeExmU">"सिंपल की जिंदगी में एक दिन"</a> एक लघु फ़िल्म है, जिसमें दिखाया गया है कि कैसे पंजाब, भारत में एक नर्स हाइपरटेंशन के रोगियों के इलाज के लिए सिंपल का उपयोग करती है।'
+    start:
+      heading_html: आरंभ कर रहे हैं
+      getting_started_video:
+        heading_html: एक वीडियो देखें
+        contents_html: 5 मिनट में सिंपल का उपयोग करना सीखें।
+      who_to_record:
+        heading_html: "सिंपल में कौन रिकॉर्ड करता है?"
+        contents_1_html: सिंपल का उपयोग करके <i>ऐसे प्रत्येक रोगी का रिकॉर्ड रखें जिसे हाइपरटेंशन है</i> या जो उच्च बीपी की दवा ले रहा है।
+        contents_2_html: "जब रोगी फॉलो-अप के लिए वापस आता है, तो उसी रोगी को खोजें और नया बीपी दर्ज करें।"
+      step_1:
+        label_html: चरण 1
+        heading_html: रोगी का बीपी लें
+        contents_html: "सटीक बीपी लें: फर्श पर पैर रखकर, पीठ को कुर्सी पर टिकाकर, बिना बात करते हुए।"
+      step_2:
+        label_html: चरण 2
+        heading_html: बीपी पासपोर्ट में लिखें
+        contents_html: "अगर आपके पास बीपी पासपोर्ट हैं, तो रोगी का नाम लिखें। फिर, इसे सिंपल ऐप का उपयोग करके स्कैन करें।"
+      step_3:
+        label_html: चरण 3
+        heading_html: रोगी को पंजीकृत करें
+        contents_html: "अगर वे नए हैं, तो रोगी को पंजीकृत करें।"
+      step_4:
+        label_html: चरण 4
+        heading_html: सिंपल में बीपी दर्ज करें
+        contents_html: बीपी रीडिंग को <i>राउंड न करें</i>।
+      step_5:
+        label_html: चरण 5
+        heading_html: दवाइयां दर्ज करें
+        contents_html: रोगी के मौजूदा हाइपरटेंशन की दवाएं दर्ज करें।
+      step_6:
+        label_html: चरण 6
+        heading_html: रोगी को बचाएं
+        contents_html: "<span class=\"code\">सहेजें</span> दबाएँ और रोगी की अगली मुलाकात निर्धारित करें। बीपी पासपोर्ट पर वह तारीख लिखें।"
+      missed_visit:
+        label_html: विज़िट करना भूल गए
+        heading_html: "आगे क्या होगा?"
+        contents_html: "अगर आपका रोग अपनी मुलाकात के समय नहीं आ पाता, तो तो सिंपल उन्हें वापस आने की याद दिलाने के लिए पाठ संदेश भेजेगा।"
+      tip:
+        heading_html: सलाह
+        contents_html: "हमेशा यह सुनिश्चित करें कि रोगियों की सही सुविधा पर रिकॉर्ड किया जा रहा है। होम स्क्रीन पर, सबसे ऊपर बाईं ओर सुविधा की जांच हमेशा करें।"
+    register:
+      heading_html: रोगी का पंजीकरण करें
+      contents_html: "नए रोगी को पंजीकृत करने के दो तरीके हैं:"
+      option_1:
+        label_html: विकल्प 1
+        heading_html: अगर आपके पास बीपी पासपोर्ट हैं
+        step_1_html: मुख्य स्क्रीन पर मौजूद इस बटन को दबाएँ
+        step_2_html: <i>रिक्त</i> बीपी पासपोर्ट लें और QR कोड को स्कैन करें।
+        step_3_html: रोगी का पूरा नाम खोजें।
+        step_4_html: "अगर खोज परिणामों में आपको रोगी नहीं मिलता है, तो <span class=\"code\">नए रोगी के रूप में पंजीकरण करें</span> पर टैप करें।"
+        step_5_html: पंजीकरण फॉर्म भरें।
+        step_6_html: अपने रोगी से बात करके पुरानी चिकित्सा की जानकारी डालें।
+        step_7_html: "रोगी की मुलाकात रिकॉर्ड करके <span class=\"code\">सहेजें</span> दबाएं।"
+      option_2:
+        label_html: विकल्प 2
+        heading_html: अगर आपके पास बीपी पासपोर्ट <i>नहीं हैं</i>
+        step_1_html: "<span class=\"code\">रोगी का नाम दर्ज करें</span> दबाएँ"
+        step_2_html: अपने रोगी का पूरा नाम दर्ज करें।
+        step_3_html: "अगर खोज परिणामों में आपको रोगी नहीं मिलता है, तो <span class=\"code\">नए रोगी के रूप में पंजीकरण करें</span> पर टैप करें।"
+        step_4_html: पंजीकरण फॉर्म भरें।
+        step_5_html: अपने रोगी से बात करके पुरानी चिकित्सा की जानकारी डालें।
+        step_6_html: "रोगी की मुलाकात रिकॉर्ड करके <span class=\"code\">सहेजें</span> दबाएं।"
+      tips:
+        heading_html: सलाह
+        tip_1_html: "हमेशा यह सुनिश्चित करें कि रोगियों की सही सुविधा पर रिकॉर्ड किया जा रहा है। होम स्क्रीन पर, सबसे ऊपर बाईं ओर सुविधा की जांच हमेशा करें।"
+        tip_2_html: "अगर आप मोबाइल नंबर देना चाहते हैं, तो दर्ज करें!"
+        tip_3_html: "अगर आप फॉलो-अप रोगी को नहीं खोज पा रहे हैं, तो नए रोगी के रूप में उनका पंजीकरण करना सही है।"
+        tip_4_html: "अगर कोई मरीज अपना बीपी पासपोर्ट खो देता है, तो कृपया उन्हें नया बीपी पासपोर्ट दें। रोगियों के पास कई बीपी पासपोर्ट हो सकते हैं और वे सभी काम करेंगे।"
+    search:
+      heading_html: सही रोगी को खोजें
+      find_patient:
+        heading_html: रोगियों को खोजने का तरीका
+        contents_html: "जब आप किसी मरीज को नाम या मोबाइल नंबर से खोजते हैं, तो सही मरीज को चुनना महत्वपूर्ण है।"
+      choose_patient:
+        heading_html: <i>सही</i> सही रोगी को चुनें
+        contents_1_html: "खोज परिणामों में, सही रोगी को चुनना बहुत महत्वपूर्ण है। हमेशा जांचें:"
+        check_item_1_html: "<span class=\"code\">नाम</span> मिल रहा है"
+        check_item_2_html: "<span class=\"code\">आयु</span> सही है"
+        check_item_3_html: "<span class=\"code\">पता</span> वहीं है जहां रोगी रहता है"
+        check_item_4_html: "<span class=\"code\">मोबाइल नंबर </span> मिल रहा है"
+        check_item_5_html: "<span class=\"code\">मुलाकात की अंतिम तारीख</span> वहीं दिन थी जब रोगी अस्पताल में आया था।"
+        contents_2_html: "अगर रोगी खोज परिणाम में मिले रोगियों में नहीं है, तो कृपया उसका पंजीकरण नए रोगी के रूप में करें।"
+      tip:
+        heading_html: सलाह
+        contents_html: "अगर बीपी पासपोर्ट स्कैन नहीं हो पा रहा है, तो आप अभी भी सिंपल के उसी स्क्रीन पर बीपी पासपोर्ट नंबर को टाइप कर सकते हैं जहां आप स्कैन करते हैं।"
+    record:
+      heading_html: रोगी की मुलाकात को रिकॉर्ड करें
+      find_patient:
+        heading_html: "सबसे पहले, रोगी को खोजें"
+        contents_html: "आप रोगियों को दो तरीके से खोज सकते हैं: उनके बीपी पासपोर्ट को स्कैन करके, या नाम या मोबाइल नंबर द्वारा रोगी को खोजकर।"
+      record_info:
+        heading_html: बीपी और दवाएं रिकॉर्ड करें
+        step_1_html: "रोगी की सारांश स्क्रीन पर, <span class=\"code\">+&nbsp;रक्तचाप</span> दबाएँ"
+        step_2_html: "उसके बाद, रोगी की हाइपरटेंशन की दवाएं शामिल करें।"
+        step_3_html: "सही दवाओं और उनकी मात्राओं का चयन करें। दवा को हटाने के लिए, मात्रा पर टैप करके <span class=\"code\">कोई नहीं</span> चुनें"
+        step_4_html: "<span class=\"code\">सहेजें</span> दबाकर अगली मुलाकात की तिथि चुनें। वैकल्पिक: रोगी की मौजूदा सुविधा के नीचे ‘बदलने’ दबाकर आप यह बदल सकते हैं कि रोगी को अगली मुलाकात कहाँ होनी चाहिए।"
+        step_5_html: हो गया। रोगी की मुलाकात सहेजी गई है।
+      medicine_refills:
+        heading_html: दवाई रिफ़िल
+        contents_html: "यदि आप किसी रोगी की वर्तमान दवाओं को रिफ़िल कर रहे हैं:"
+        step_1_html: "रोगी की सारांश स्क्रीन पर, <span class=\"code\">+ दवाइयां</span> दबाएं"
+        step_2_html: "<span class=\"code\">दवाइयां रिफ़िल करें</span> दबाएं"
+        step_3_html: हो गया!
+        english_video_link_html: किसी रोगी की दवाओं को कैसे रिफ़िल करें
+        english_video_link_language_html: अंग्रेज़ी
+        hindi_video_link_html: किसी रोगी की दवाओं को कैसे रिफ़िल करें
+        hindi_video_link_language_html: हिंदी
+      tips:
+        heading_html: सलाह
+        tip_1_html: "आप मुलाकात को निर्धारित करने के समय <span class=\"code\">बदलें</span> पर टैप करके कैलेंडर पर अगली मुलाकात की तिथि चुन सकते हैं।"
+        tip_2_html: "अगर आप <span class=\"code\">अभी नहीं</span> चुनते हैं, तो रोगी को निर्धारित मुलाकात समय नहीं मिलेगा।"
+        tip_3_html: "आप पिछली मुलाकात की बीपी दर्ज कर सकते हैं। सामान्य के रूप में बीपी दर्ज करें और तिथि <span class=\"code\">बदलें</span>।"
+    overdue:
+      heading_html: विलंबित (ओवरड्यू) रोगियों को कॉल करें
+      what_is_overdue:
+        heading_html: "विलंबित (ओवरड्यू) क्या है?"
+        contents_1_html: रोगी विलंबित (ओवरड्यू) तब होते हैं जब उनके पास मुलाकात के लिए उनकी निर्धारित तिथि को रिकॉर्ड की गई बीपी नहीं है।
+        contents_2_html: विलंबित (ओवरड्यू) रोगियों की सूची में सबसे ऊपर मौजूद मरीज सबसे अधिक महत्वपूर्ण हैं। विलंबित (ओवरड्यू) सूची में सबसे ऊपर मोजूद रोगियों को कॉल करना शुरू करें।
+      calling:
+        heading_html: रोगियों को कॉल करना
+        contents_html: "रोगियों को कॉल करने के लिए फ़ोन आइकॉन दबाएँ। आप दो विकल्प देख सकते हैं: <span class=\"code\">सामान्य कॉल</span> और <span class=\"code\">सुरक्षित कॉल</span>। &quot;सुरक्षित&quot; कॉल टोल-फ्री है जिससे रोगी को आपका फ़ोन नंबर नहीं दिखेगा।"
+      result_of_call:
+        heading_html: "\"कॉल का परिणाम\" चिह्नित करें"
+        contents_html: "कृपया अपने द्वारा किए गए प्रत्येक फ़ोन कॉल के परिणाम को चिह्नित करें। नीचे दिए गए विकल्प को देखने के लिए रोगी कार्ड पर दबाएँ:"
+        agreed_to_visit_html: "<span class=\"code\">मुलाकात के लिए सहमत</span> अगर रोगी आपको बताता है कि वे फॉलो-अप के लिए आ रहे हैं।"
+        remind_to_call_later_html: "<span class=\"code\">बाद में कॉल करना याद दिलाएं...</span> अगर मरीज ने यह नहीं बताया है कि वे कब फॉलो-अप कर सकते हैं या उन्होंने फ़ोन कॉल का जवाब नहीं दिया है।"
+        remove_from_overdue_list:
+          contents_html: "<span class=\"code\">विलंबित सूची से हटाएं</span> अगर:"
+          condition_1_html: रोगी पहले ही विज़िट कर चुका है
+          condition_2_html: रोगी जवाब नहीं दे रहा है
+          condition_3_html: फ़ोन नंबर काम नहीं कर रहा है
+          condition_4_html: अन्य सुविधा में भेजा गया
+          condition_5_html: निजी डॉक्टर के पास चला गया
+          condition_6_html: जीवित नहीं
+    faq:
+      heading_html: सामान्य सवाल
+      app_crash_question_html: "यदि मेरा ऐप क्रैश हो जाता है, तो मुझे क्या करना चाहिए?"
+      app_crash_answer_html: "सबसे पहले अपने डिवाइस को रीस्टार्ट करने की कोशिश करें। अगर सिंपल क्रैश हो रहा है और आप इसे ठीक नहीं कर सकते, तो कृपया <span class=\"help\">सहायता</span> स्क्रीन पर जाकर अपने सुपरवाइजर या हमारी टीम से संपर्क करें।"
+      scan_not_working_question_html: "स्कैन नहीं हो पा रहा है। मुझे क्या करना चाहिए?"
+      scan_not_working_answer_html: "स्क्रीन में सबसे नीचे बीपी पासपोर्ट नंबर दर्ज करें। अगर समस्या ठीक नहीं होती, तो अपना फ़ोन को रीस्टार्ट करें। अगर यह अभी भी काम नहीं करता, तो अपने सुपरवाइजर से संपर्क करें।"
+      udpate_app_question_html: "मैं ऐप को कैसे अपडेट करूं?"
+      udpate_app_answer_html: "सेटिंग्स आइकॉन दबाकर और <span class=\"code\">अपडेट करें</span> दबाकर ऐप को अपडेट करें। आपके डिवाइस पर सिंपल का सबसे नया संस्करण होना जरूरी है।"
+      cant_find_followup_question_html: मुझे फ़ॉलो-अप रोगी नहीं मिल पा रहा
+      cant_find_followup_answer_html: "कभी-कभी रोगियों के पास बीपी पासपोर्ट नहीं होने पर फॉलो-अप रोगी को खोजना मुश्किल होता है। अगर आप 5 मिनट के बाद भी रोगी को नहीं खोज पा रहे, तो उनका पंजीकरण नए रोगी के रूप में करें। भविष्य में रोगी के रिकॉर्ड को कंबाइन करना संभव है।"
+      two_bp_passports_question_html: "क्या किसी रोगी के पास 2 बीपी पासपोर्ट हो सकते हैं?"
+      two_bp_passports_answer_html: हाँ। किसी रोगी के पास कई बीपी पासपोर्ट हो सकते हैं। वे सभी काम करना करेंगे।
+      no_more_bp_passports_question_html: मेरे बीपी पासपोर्ट खत्म हो गए
+      no_more_bp_passports_answer_html: "कृपया बीपी पासपोर्ट की समय-सीमा समाप्त होने से पहले अपने पर्यवेक्षक को इस बारे में बताएँ। याद रखें, आप रोगियों को तब भी रिकॉर्ड कर सकते हैं जब आपके पास कोई बीपी पासपोर्ट न हो &#8212; आप बाद में बीपी पासपोर्ट असाइन कर सकते हैं।"
+      what_is_sync_question_html: "\"सिंक\" क्या है?"
+      what_is_sync_answer_html: "\"सिंक\" आपके डेटा को सेंट्रल सर्वर पर सहेजता है। कृपया सुनिश्चित करें कि आपका डेटा प्रति दिन कम से कम एक बार सहेजा जाता है। अगर आपके पास अच्छा इंटरनेट कनेक्शन नहीं है, तो आपके डेटा को सिंक होने में कुछ समय लग सकता है।"
+      data_usage_question_html: "सिंपल कितने डेटा का उपयोग करता है?"
+      data_usage_answer_html: "सिंपल बहुत कम डेटा का उपयोग करता है। औसतन, हर महीने लगभग 20 MB का उपयोग करता है।"
+      access_my_info_question_html: "क्या सिंपल मेरी जानकारी एक्सेस कर सकता है?"
+      access_my_info_answer_html: सिंपल आपके फ़ोन या टैबलेट पर किसी भी व्यक्तिगत जानकारी का उपयोग नहीं करता।
+    bp_passport_app:
+      heading_html: बीपी पासपोर्ट ऐप
+      features:
+        heading_html: रोगियों के लिए एक मुफ़्‍त ऐप
+        contents_html: रोगी अपने काग़ज़ बीपी पासपोर्ट को स्कैन कर सकते हैं और ऐप उन मौजूदा उपायों और दवाओं को आपके स्मार्टफ़ोन पर दिखाएगा जो आप अपने अस्पताल या क्लिनिक में जोड़ते हैं।
+        feature_1_html: बीपी का चार्ट बनाएं
+        feature_2_html: ब्लड शुगर का चार्ट बनाएं
+        feature_3_html: दवाई लेने की याद दिलाता है
+        feature_4_html: स्वास्थ्य संबंधी सलाह
+        feature_5_html: कोई विज्ञापन नहीं
+        learn_more_html: "अधिक जानें"
+      platforms:
+        headings_html: Apple और Android
+        contents_html: "अपने रोगियों को Google Play Store या Apple App Store पर <span class=\"code\">बीपी पासपोर्ट</span> की खोज करके ऐप प्राप्त करने के लिए कहें।"
+        apple_app_store_html: Apple App Store
+        google_play_store_html: Google Play Store
+      languages:
+        heading_html: भाषाएं
+        contents_html: "बीपी पासपोर्ट ऐप निम्न भाषाओं में उपलब्ध है:"
+        language_amharic_html: अम्हारिक
+        language_bengali_html: बांग्ला
+        language_english_html: अंग्रेज़ी
+        language_french_html: फ़्रेंच
+        language_hindi_html: हिंदी
+        language_kannada_html: कन्नड़
+        language_marathi_html: मराठी
+        language_oromo_html: ओरोमो
+        language_punjabi_html: पंजाबी
+        language_spanish_html: स्पेनिश
+        language_tamil_html: तमिल
+        language_telugu_html: तेलुगु
+        language_tigrinya_html: टिग्रिन्या
+    privacy_policy_html: गोपनीयता नीति
+    terms_of_service_html: सेवा की शर्तें
+
+  progress_tab:
+    registrations_and_follow_ups_card:
+      title: "रजिस्ट्रेशन और फ़ॉलो-अप"
+    daily_report_title: "दैनिक"
+    monthly_report_title: "मासिक"
+    yearly_report_title: "वार्षिक"
+    hypertension_report_title: "हाइपरटेंशन"
+    diabetes_report_title: "मधुमेह"
+    report: "रिपोर्ट"
+    last_updated_at: "डेटा आखिरी बार %{date} को %{time} बजे अपडेट किया गया"
+    coming_soon: "जल्द आ रही है"
+    no_data_card:
+      title: "यह रिपोर्ट जल्द ही आ रही है"
+      subtitle: "आप अब भी पिछली रिपोर्ट देख सकते हैं"
+    update_required_card:
+      title: "अपडेट ज़रूरी है"
+      subtitle: "यह रिपोर्ट देखने के लिए ऐप को अपडेट करें"
+    diagnoses:
+      all: "सभी हाइपरटेंशन और मधुमेह"
+      hypertension: "हाइपरटेंशन"
+      diabetes: "मधुमेह"
+      hypertension_only: "सिर्फ़ हाइपरटेंशन"
+      diabetes_only: "सिर्फ़ डायबिटीज़"
+      hypertension_and_diabetes: "हाइपरटेंशन और डायबिटीज़"
+    genders:
+      male: "पुरूष"
+      female: "महिला"
+      transgender: "ट्रांसजेंडर"
+    period_card:
+      title: "रजिस्ट्रेशन और फ़ॉलो-अप"
+    reports_card:
+      title: "रिपोर्ट"
+      subtitle: "%{facility_name} हाइपरटेंशन और डायबिटीज़ के उपचार में रोगियों की कैसे मदद करता है।"
+    drug_stock_report_card:
+      title: "ड्रग स्टॉक की रिपोर्ट"
+      subtitle: "%{period} के लिए %{facility_name} की ड्रग स्टॉक रिपोर्ट सबमिट करें।"
+      button_title: "ड्रग स्टॉक दर्ज़ करें"
+    achievements_card:
+      title: "उपलब्धियां"
+      follow_up_visits_section_title: "फ़ॉलो-अप %{visit_or_visits} रिकॉर्ड की गईं"
+      visit:
+        one: "विज़िट"
+        other: "विज़िट"
+      overdue_patients_section_title: "बाकी रोगियों को %{call_or_calls} करें"
+      call:
+        one: "कॉल"
+        other: "कॉल"
+      registered_patients_title: "%{patient_or_patients} रजिस्टर किए गए"
+      patient:
+        one: "रोगी"
+        other: "रोगी"
+    period_report:
+      registered_patients_card:
+        title: "रजिस्टर किए गए रोगी"
+        subtitle: "%{facility_name} पर रोगियों को रजिस्टर किया गया।"
+      follow_up_patients_card:
+        title: "रोगियों से फ़ॉलो-अप लें"
+        subtitle: "वे रोगी जिनका %{facility_name} पर बीपी जाँचा गया, ब्लड शुगर जाँचा गया, अपॉइंटमेंट शेड्यूल किया गया या जिनकी दवाएँ अपडेट की गईं।"
+      follow_up_visits_card:
+        title: "फ़ॉलो-अप विज़िट"
+        subtitle: "%{facility_name} पर रिकॉर्ड की गईं फ़ॉलो-अप विज़िट। फ़ॉलो-अप एक ऐसी विज़िट है, जब रोगी का बीपी जाँचा जाता है, ब्लड शुगर जाँचा जाता है, अपॉइंटमेंट शेड्यूल किया जाता है, या दवाएँ अपडेट की जाती हैं।"
+      patients_initiated_on_treatment_card:
+        title: '"रोगियों ने उपचार की शुरुआत की" डेटा कहाँ है?'
+        main_text: '"रजिस्टर किए गए रोगी" का इस्तेमाल करें, यह हमेशा सिंपल पर रजिस्टर रोगियों के लिए "रोगियों ने उपचार की शुरुआत की" के समान होगा।'
+      more_patient_data_coming_soon_card:
+        title: "और रोगी डेटा जल्द आ रहा है"
+        main_text: "रोग और लिंग के अनुसार विभाजित किया हुआ दैनिक रजिस्ट्रेशन और फ़ॉलो-अप डेटा जल्द ही जोड़ा जाएगा।"
+    diagnosis_report:
+      diagnosis_thresholds:
+        hypertension_controlled_short: "बीपी नियंत्रित है"
+        hypertension_controlled_long: "बीपी <140/90"
+        diabetes_controlled_short: "ब्लड शुगर <200"
+        diabetes_controlled_long: "RBS/PPBS <200, FBS <126 या HbA1c <7.0"
+        hypertension_uncontrolled_short: "बीपी नियंत्रित नहीं है"
+        hypertension_uncontrolled_long: "बीपी ≥140/90"
+        diabetes_uncontrolled_short: "ब्लड शुगर 200-299"
+        diabetes_uncontrolled_long: "RBS/PPBS 200-99, FBS 126-199 या HbA1c 7.0-8.9"
+        diabetes_very_uncontrolled_short: "ब्लड शुगर ≥300"
+        diabetes_very_uncontrolled_long: "RBS/PPBS ≥300, FBS ≥200 या HbA1c ≥9.0"
+        hypertension_visited_but_no_bp_taken_short: "विज़िट किया गया, लेकिन बीपी जाँचा नहीं गया"
+        hypertension_visited_but_no_bp_taken_long: "बीपी जाँचा नहीं गया"
+        missed_visits_short: "विज़िट छूट गई"
+        missed_visits_long: "कोई विज़िट नहीं"
+      assigned_patients_card:
+        title: "असाइन किए गए रोगी"
+        subtitle: "रोगियों को %{diagnosis} पर उपचार पाने के लिए %{facility_name} पर फ़ॉलो-अप करने की उम्मीद है।"
+        assigned_patients_breakdown:
+          registered_patients: "रजिस्टर किए गए रोगी"
+          transferred_in_patients: "ट्रांसफर-इन किया गया"
+          transferred_out_patients: "ट्रांसफर-आउट किया गया"
+      total_registered_patients:
+        title: "कुल रजिस्टर रोगी"
+        subtitle: "%{facility_name} पर रजिस्टर सभी %{diagnosis} रोगी।"
+      monthly_follow_up_patients:
+        title: "मासिक फ़ॉलो-अप रोगी"
+        subtitle: "एक महीने के दौरान %{facility_name} पर %{diagnosis} रोगी जिनका बीपी जाँचा गया, ब्लड शुगर जाँचा गया, अपॉइंटमेंट शेड्यूल किया गया, या जिनकी दवाएँ अपडेट की गईं।"
+      patient_treatment_outcomes:
+        section_title: "रोगी के उपचार की स्थिति"
+        chart_tooltip: "%{registration_period} तक %{number_of_registered_patients} %{number_of_registered_patient_or_patients} के %{start_period} और %{end_period} के बीच %{threshold} के साथ %{number_of_patients} %{number_of_patient_or_patients} रजिस्टर किए गए।"
+        controlled_card:
+          subtitle: "पिछले 3 माह में अपनी पिछली विज़िट पर %{controlled_threshold} वाले >3 माह में रजिस्टर किए गए %{facility_name} पर %{diagnosis} रोगी।"
+          help_tooltip:
+            numerator: "पिछले 3 माह में अपनी पिछली विज़िट पर %{controlled_threshold} वाले रोगी।"
+            denominator: "पिछले 3 माह से पहले रजिस्टर किए गए %{diagnosis} रोगी %{facility_name} को असाइन किए गए। मृत और गुम हुए लोगों से लेकर फ़ॉलो-अप वाले रोगियों तक को इससे बाहर रखा गया है।"
+        uncontrolled_card:
+          subtitle: "पिछले 3 माह में अपनी पिछली विज़िट पर %{uncontrolled_threshold} वाले >3 माह में रजिस्टर किए गए %{facility_name} पर %{diagnosis} रोगी।"
+          help_tooltip:
+            numerator: "पिछले 3 माह में अपनी पिछली विज़िट पर %{uncontrolled_threshold} वाले रोगी।"
+            denominator: "पिछले 3 माह से पहले रजिस्टर किए गए %{diagnosis} रोगी %{facility_name} को असाइन किए गए। मृत और गुम हुए लोगों से लेकर फ़ॉलो-अप वाले रोगियों तक को इससे बाहर रखा गया है।"
+        very_uncontrolled_card:
+          subtitle: "पिछले 3 माह में अपनी पिछली विज़िट पर %{very_uncontrolled_threshold} वाले >3 में रजिस्टर किए गए %{facility_name} पर डायबिटीज़ रोगी।"
+          help_tooltip:
+            numerator: "पिछले 3 माह में अपनी पिछली विज़िट पर %{very_uncontrolled_threshold} में डायबिटीज़ रोगी।"
+            denominator: "पिछले 3 माह से पहले रजिस्टर किए गए डायबिटीज़ रोगी %{facility_name} को असाइन किए गए। मृत और गुम हुए लोगों से लेकर फ़ॉलो-अप वाले रोगियों तक को इससे बाहर रखा गया है।"
+        missed_visits_card:
+          subtitle: "पिछले 3 माह में कोई विज़िट न करने वाले >3 माह पहले रजिस्टर किए गए %{facility_name} पर %{diagnosis} रोगी।"
+          help_tooltip:
+            numerator: "पिछले 3 माह में कोई विज़िट न करने वाले %{diagnosis} रोगी"
+            denominator: "पिछले 3 माह से पहले रजिस्टर किए गए %{diagnosis} रोगी %{facility_name} को असाइन किए गए। मृत और गुम हुए लोगों से लेकर फ़ॉलो-अप वाले रोगियों तक को इससे बाहर रखा गया है।"
+      drug_stock_report:
+        section_title: "ड्रग स्टॉक की रिपोर्ट"
+        card_subtitle: "स्टॉक में %{number_of_days} %{day_or_days} टेब्लेट"
+      cohort_report:
+        section_title: "कोहॉर्ट रिपोर्ट"
+        card_title: "त्रैमासिक कोहॉर्ट रिपोर्ट"
+        card_subtitle: "आगामी तिमाही में उनकी फ़ॉलो-अप विज़िट पर एक तिमाही में रजिस्टर किए गए सभी असाइन हाइपरटेंसिव रोगियों के लिए परिणाम।"
+        cohort_title: "%{period} में पिछली विज़िट के परिणाम"
+        cohort_subtitle: "%{registration_period} में %{number_of_patients} %{patient_or_patients} रजिस्टर किए गए"
+        cohort_bar_tooltip: "%{threshold} वाले %{total_patients} %{patient_or_patients}"
+  questionnaire_layout:
+    male: "पुरूष"
+    female: "महिला"
+    transgender: "ट्रांसजेंडर"
+    total: "कुल"
+    yes_lc: "हॉं"
+    no_lc: "नहीं"
+    comments: "टिप्‍पणी"
+    instruction_1: "अगर आप राशि नहीं जानते हैं, तो खाली छोड़ दें"
+    instruction_2: 'स्टॉक खत्म होने पर "0" डालें'
+  monthly_screening_report:
+    htn_and_dm_screening: "HTN और DM जाँच"
+    # Ethiopia
+    total_bp: "कुल बीपी स्क्रीनिंग की गई"
+    total_bs: "कुल की गई रक्त शर्करा की स्क्रीनिंग"
+    new_raised_cases: "बढ़े हुए नए मामले"
+    total_bp_raised: "कुल बढ़ा हुआ बीपी"
+    total_bs_raised: "कुल बढ़ा हुआ BS"
+    total_bp_raised_ncd_linked: "NCD क्लिनिक से जुड़े कुल बढ़े हुए बीपी के मामले"
+    total_bs_raised_ncd_linked: "NCD क्लिनिक से जुड़े कुल बढ़े हुए BS के मामले"
+    diagnosed_cases: "पहचाने गए मामले"
+    total_htn_diagnosed: "HTN के कुल पहचाने गए मामले"
+    total_dm_diagnosed: "DM के कुल पहचाने गए मामले"
+    cervical_cancer_uc: "सर्वाइकल कैंसर"
+    total_women_screened_cervical: "कुल महिलाएं, जिनमें सर्वाइकल कैंसर की जांच की गई"
+    total_women_treated_cervical: "कुल महिलाएं, जिनका सर्वाइकल कैंसर का उपचार किया गया"
+    total_women_followup_cervical: "कुल महिलाएं, जिनका 1 साल के बाद फॉलो अप लिया गया"
+    # India
+    monthly_opd_visits_gt_30: "30 साल से अधिक उम्र के लोगों के लिए हर महीने OPD की विज़िट"
+    monthly_opd_visits_gt_18: "18 साल से अधिक उम्र के लोगों के लिए हर महीने OPD की विज़िट"
+    outpatient_department_visits: "बाह्य-रोगी विभाग की विज़िट"
+    total_bp_checks: "ब्लड प्रेशर की कुल की गई जाँचें"
+    total_blood_sugar_checks: "रक्त शर्करा की कुल की गई जाँचें"
+    new_suspected_individuals: "नए संदिग्ध मरीज़"
+    new_suspected_individuals_htn: "HTN"
+    new_suspected_individuals_dm: "DM"
+    new_suspected_individuals_htn_and_dm: "HTN+DM (दोनों)"
+    diagnosed_cases_on_follow_up: "फ़ॉलो-अप पर पाए गए मामले"
+    diagnosed_cases_on_follow_up_htn: "फ़ॉलो-अप विज़िट वाले HTN मरीज़"
+    diagnosed_cases_on_follow_up_dm: "फ़ॉलो-अप विज़िट वाले DM मरीज़"
+    diagnosed_cases_on_follow_up_htn_and_dm: "फ़ॉलो-अप विज़िट वाले HTN+DM (दोनों) मरीज़"
+    cancer_screening: "कैंसर की जाँच"
+    total_cancer_screening_oral: "मुँह के कैंसर की कुल की गई जाँचें"
+    total_cancer_screening_breast: "स्तन कैंसर की कुल की गई जाँचें"
+    total_cancer_screening_cervical: "सर्वाइकल कैंसर की कुल की गई जाँचें"
+    oral_cancer: "मुँह का कैंसर"
+    breast_cancer: "स्तन कैंसर"
+    cervical_cancer: "सर्वाइकल कैंसर"
+  monthly_supplies_report:
+    instruction_1: "हर महीने के अंत में स्टॉक में बची आपूर्ति डालें"
+    stock_on_hand: "कितना स्‍टॉक बचा है"
+    stock_on_hand_uc: "कितना स्‍टॉक बचा है"
+    working_equipments: "काम करने वाले उपकरण"
+    glucose_strips: "रक्त ग्लूकोज परीक्षण स्ट्रिप्स"
+    total_working_condition: "कुल चालू हालत में"
+    # Bangladesh
+    patient_books: "रोगी पुस्तकें"
+    available_bp_monitors_arm_in: "कुल उपलब्ध बीपी मॉनिटर (आर्म-इन)"
+    functioning_bp_monitors_arm_in: "कार्यशील बीपी मॉनिटर (आर्म-इन)"
+    available_bp_monitors_handheld: "कुल उपलब्ध बीपी मॉनिटर (हैंडहेल्ड)"
+    functioning_bp_monitors_handheld: "कार्यशील बीपी मॉनिटर (हैंडहेल्ड)"
+    available_blood_glucose_monitors: "कुल उपलब्ध रक्त ग्लूकोज मॉनिटर लक्ष्य"
+    functioning_blood_glucose_monitors: "कार्यशील रक्त ग्लूकोज मॉनिटर लक्ष्य"
+    # Ethiopia
+    bp_monitor: "बीपी मॉनिटर"
+    glucose_meter: "रक्त ग्लूकोज मीटर"
+    stethoscope: "स्टेथोस्कोप"
+    height_weight_machine: "ऊंचाई और वजन मापने की मशीन"
+    waist_tape: "कमर की परिधि को मापने के लिए टेप"
+    # India
+    glucometer_strips: "ग्लूकोमीटर स्ट्रिप्स"
+    bp_passport_stock: "बीपी पासपोर्ट स्टॉक"
+    functional_bp_monitors: "कार्यक्षम बीपी मॉनिटर"
+    functional_glucose_monitors: "कार्यक्षम ग्लूकोज मॉनिटर"
+    # Sri Lanka
+    equipment: "उपकरण"
+    available_bp_devices: "कुल उपलब्ध बीपी डिवाइस"
+    functioning_bp_devices: "कार्यशील बीपी डिवाइस"
+    available_phones: "कुल उपलब्ध मोबाइल फ़ोन"
+    functioning_phones: "कार्यशील मोबाइल फ़ोन"
+    drug_stock: "ड्रग का स्‍टॉक"
+    drug_stock_losartan: "अगले महीने के लिए पर्याप्त ड्रग्‍स: लोसार्टन"
+    drug_stock_amlodipine: "अगले महीने के लिए पर्याप्त ड्रग्‍स: अम्लोडिपाइन"
+    drug_stock_hct: "अगले महीने के लिए पर्याप्त ड्रग्‍स: HCT (हाइड्रोक्लोरोथियाजाइड)"
+    trained_staff: "प्रशिक्षित स्‍टाफ़"
+    doctors_count: "चिकित्सा क्लिनिक में उपस्थित चिकित्सकों की संख्या"
+    nurses_count: "चिकित्सा क्लिनिक में उपस्थित नर्सों की संख्या"
+    pharmacists_count: "अस्पताल में उपलब्ध फार्मासिस्ट की संख्या"
+    drug_dispensers_count: "अस्पताल में उपलब्ध ड्रग डिस्पेंसरों की संख्या"
+    others: "अन्‍य"
+    television_functional: "क्या चिकित्सा क्लिनिक में टेलीविज़न स्क्रीन का इस्‍तेमाल करके स्वास्थ्य शिक्षा संदेश दिखाए जाते हैं?"
+    wifi_functional: "क्या Wi-Fi नेटवर्क उपलब्ध है?"

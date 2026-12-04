@@ -1,0 +1,1403 @@
+{
+  "swagger": "2.0",
+  "basePath": "/api/v4/",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "schemes": [
+    "https"
+  ],
+  "info": {
+    "description": "",
+    "version": "import",
+    "title": "",
+    "contact": {
+      "email": ""
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/simpledotorg/simple-server/blob/master/LICENSE"
+    }
+  },
+  "paths": {
+    "/import": {
+      "put": {
+        "summary": "",
+        "tags": [
+          "import"
+        ],
+        "security": [
+          {
+            "access_token": [
+
+            ],
+            "import_auth": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "HTTP_X_ORGANIZATION_ID",
+            "in": "header",
+            "type": "uuid",
+            "description": "UUID of organization. The header key should be passed as 'X-Organization-ID'."
+          },
+          {
+            "name": "import_request",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "resources": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/definitions/patient"
+                      },
+                      {
+                        "$ref": "#/definitions/appointment"
+                      },
+                      {
+                        "$ref": "#/definitions/observation_blood_pressure"
+                      },
+                      {
+                        "$ref": "#/definitions/observation_blood_sugar"
+                      },
+                      {
+                        "$ref": "#/definitions/condition"
+                      },
+                      {
+                        "$ref": "#/definitions/medication_request"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "patient": {
+      "type": "object",
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Patient"
+          ],
+          "nullable": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "lastUpdated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            }
+          },
+          "nullable": false,
+          "required": [
+            "lastUpdated",
+            "createdAt"
+          ]
+        },
+        "identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "ID of the patient in the partner org database"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Status of the patient. Will be ignored and marked as dead if deceasedBoolean is true",
+          "default": true
+        },
+        "name": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": "",
+          "required": [
+            "text"
+          ]
+        },
+        "telecom": {
+          "type": [
+            "null",
+            "array"
+          ],
+          "items": {
+            "$ref": "#/definitions/contact_point"
+          }
+        },
+        "gender": {
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "description": ""
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Date of birth. Can be an approximation."
+        },
+        "deceasedBoolean": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "managingOrganization": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "Currently assigned facility ID"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "registrationOrganization": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "Registration facility ID"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": true,
+          "minItems": 0,
+          "maxItems": 1
+        },
+        "address": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "line": {
+                "type": [
+                  "null",
+                  "array"
+                ],
+                "maxItems": 1,
+                "items": {
+                  "type": "string",
+                  "description": "street address"
+                }
+              },
+              "city": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "village or colony"
+              },
+              "district": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "postalCode": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "pin"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "resourceType",
+        "meta",
+        "identifier",
+        "gender",
+        "birthDate",
+        "managingOrganization"
+      ]
+    },
+    "contact_point": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "nullable": false,
+          "description": "Phone number of the patient. Not having phone numbers will impact overdue reporting."
+        },
+        "use": {
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "home",
+            "work",
+            "temp",
+            "old",
+            "mobile"
+          ],
+          "description": ""
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "appointment": {
+      "type": "object",
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Appointment"
+          ],
+          "nullable": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "lastUpdated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            }
+          },
+          "nullable": false,
+          "required": [
+            "lastUpdated",
+            "createdAt"
+          ]
+        },
+        "identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "ID of the appointment in the partner org database"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "status": {
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "pending",
+            "fulfilled",
+            "cancelled"
+          ],
+          "description": ""
+        },
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "nullable": false,
+          "description": ""
+        },
+        "participant": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "actor": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "nullable": false,
+                    "description": "ID of patient"
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "identifier"
+                ]
+              }
+            },
+            "nullable": false,
+            "required": [
+              "actor"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1,
+          "nullable": false
+        },
+        "appointmentOrganization": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "The reference to a facility in which the appointment is taking place. Modification to FHIR"
+            }
+          },
+          "nullable": false,
+          "required": [
+            "identifier"
+          ]
+        },
+        "appointmentCreationOrganization": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "The reference to a facility in which the appointment was created. Modification to FHIR"
+            }
+          },
+          "nullable": true,
+          "required": [
+            "identifier"
+          ]
+        }
+      },
+      "required": [
+        "resourceType",
+        "meta",
+        "identifier",
+        "start",
+        "participant",
+        "status",
+        "appointmentOrganization"
+      ]
+    },
+    "observation_blood_pressure": {
+      "type": "object",
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Observation"
+          ],
+          "nullable": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "lastUpdated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            }
+          },
+          "nullable": false,
+          "required": [
+            "lastUpdated",
+            "createdAt"
+          ]
+        },
+        "identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "ID of the Blood Pressure in the partner org database"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "Patient ID"
+            }
+          },
+          "nullable": false,
+          "required": [
+            "identifier"
+          ]
+        },
+        "performer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "nullable": false,
+                "description": "Facility ID"
+              }
+            },
+            "nullable": false,
+            "required": [
+              "identifier"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "code": {
+          "type": "object",
+          "properties": {
+            "coding": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string",
+                    "enum": [
+                      "http://loinc.org"
+                    ],
+                    "nullable": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "85354-9"
+                    ],
+                    "nullable": false,
+                    "description": "Code for Blood Pressure panel"
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "system",
+                  "code"
+                ]
+              },
+              "nullable": false,
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "nullable": false,
+          "required": [
+            "coding"
+          ]
+        },
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "object",
+                "properties": {
+                  "coding": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "system": {
+                          "type": "string",
+                          "enum": [
+                            "http://loinc.org"
+                          ],
+                          "nullable": false
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "8480-6",
+                            "8462-4"
+                          ],
+                          "nullable": false,
+                          "description": "8480-6 for Systolic, 8462-4 for Diastolic"
+                        }
+                      },
+                      "nullable": false,
+                      "required": [
+                        "system",
+                        "code"
+                      ]
+                    },
+                    "nullable": false,
+                    "minItems": 1,
+                    "maxItems": 1
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "coding"
+                ]
+              },
+              "valueQuantity": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "nullable": false
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "mmHg"
+                    ],
+                    "nullable": false,
+                    "description": "Unit for blood pressure measurement"
+                  },
+                  "system": {
+                    "type": "string",
+                    "enum": [
+                      "http://unitsofmeasure.org"
+                    ],
+                    "nullable": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "mm[Hg]"
+                    ],
+                    "nullable": false
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "value",
+                  "unit",
+                  "system",
+                  "code"
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "valueQuantity"
+            ],
+            "nullable": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "effectiveDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When was this observation recorded?",
+          "nullable": false
+        }
+      },
+      "required": [
+        "resourceType",
+        "meta",
+        "identifier",
+        "subject",
+        "performer",
+        "code",
+        "component",
+        "effectiveDateTime"
+      ]
+    },
+    "observation_blood_sugar": {
+      "type": "object",
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Observation"
+          ],
+          "nullable": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "lastUpdated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            }
+          },
+          "nullable": false,
+          "required": [
+            "lastUpdated",
+            "createdAt"
+          ]
+        },
+        "identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "ID of the Blood Sugar in the partner org database"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "Patient ID"
+            }
+          },
+          "nullable": false,
+          "required": [
+            "identifier"
+          ]
+        },
+        "performer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "identifier": {
+                "type": "string",
+                "nullable": false,
+                "description": "Facility ID"
+              }
+            },
+            "nullable": false,
+            "required": [
+              "identifier"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "code": {
+          "type": "object",
+          "properties": {
+            "coding": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string",
+                    "enum": [
+                      "http://loinc.org"
+                    ],
+                    "nullable": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "2339-0"
+                    ],
+                    "nullable": false,
+                    "description": "Code for Glucose [Mass/volume] in Blood"
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "system",
+                  "code"
+                ]
+              },
+              "nullable": false,
+              "minItems": 1,
+              "maxItems": 1
+            }
+          },
+          "nullable": false,
+          "required": [
+            "coding"
+          ]
+        },
+        "component": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "object",
+                "properties": {
+                  "coding": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "system": {
+                          "type": "string",
+                          "enum": [
+                            "http://loinc.org"
+                          ],
+                          "nullable": false
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "2339-0",
+                            "87422-2",
+                            "88365-2",
+                            "4548-4"
+                          ],
+                          "nullable": false,
+                          "description": "2339-0 for random,                                                   87422-2 for post-prandial,                                                   88365-2 for fasting,                                                   4548-4 for hba1c"
+                        }
+                      },
+                      "nullable": false,
+                      "required": [
+                        "system",
+                        "code"
+                      ]
+                    },
+                    "nullable": false,
+                    "minItems": 1,
+                    "maxItems": 1
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "coding"
+                ]
+              },
+              "valueQuantity": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "nullable": false
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "mg/dL"
+                        ],
+                        "nullable": false,
+                        "description": "Unit for random, post-prandial and fasting"
+                      },
+                      "system": {
+                        "type": "string",
+                        "enum": [
+                          "http://unitsofmeasure.org"
+                        ],
+                        "nullable": false
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "mg/dL"
+                        ],
+                        "nullable": false
+                      }
+                    },
+                    "nullable": false,
+                    "required": [
+                      "value",
+                      "unit",
+                      "system",
+                      "code"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number",
+                        "nullable": false
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": [
+                          "%"
+                        ],
+                        "nullable": false,
+                        "description": "Unit for hba1c"
+                      },
+                      "system": {
+                        "type": "string",
+                        "enum": [
+                          "http://unitsofmeasure.org"
+                        ],
+                        "nullable": false
+                      },
+                      "code": {
+                        "type": "string",
+                        "enum": [
+                          "%"
+                        ],
+                        "nullable": false
+                      }
+                    },
+                    "nullable": false,
+                    "required": [
+                      "value",
+                      "unit",
+                      "system",
+                      "code"
+                    ]
+                  }
+                ],
+                "description": "Use mg/dL for random, post-prandial and fasting measurements. Use % for for hba1c."
+              }
+            },
+            "required": [
+              "code",
+              "valueQuantity"
+            ],
+            "nullable": false,
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "effectiveDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When was this observation recorded?",
+          "nullable": false
+        }
+      },
+      "required": [
+        "resourceType",
+        "meta",
+        "identifier",
+        "subject",
+        "performer",
+        "code",
+        "component",
+        "effectiveDateTime"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "Condition"
+          ],
+          "nullable": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "lastUpdated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            }
+          },
+          "nullable": false,
+          "required": [
+            "lastUpdated",
+            "createdAt"
+          ]
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "Patient ID"
+            }
+          },
+          "nullable": false,
+          "required": [
+            "identifier"
+          ]
+        },
+        "code": {
+          "type": "object",
+          "properties": {
+            "coding": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "system": {
+                    "type": "string",
+                    "enum": [
+                      "http://snomed.info/sct"
+                    ],
+                    "nullable": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "38341003",
+                      "73211009"
+                    ],
+                    "description": "38341003: Code for HTN, 73211009: Code for Diabetes",
+                    "nullable": false
+                  }
+                },
+                "required": [
+                  "system",
+                  "code"
+                ]
+              },
+              "nullable": false,
+              "minItems": 1,
+              "maxItems": 2
+            }
+          },
+          "nullable": false,
+          "required": [
+            "coding"
+          ]
+        }
+      },
+      "required": [
+        "resourceType",
+        "meta",
+        "subject",
+        "code"
+      ]
+    },
+    "medication_request": {
+      "type": "object",
+      "properties": {
+        "contained": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resourceType": {
+                "type": "string",
+                "enum": [
+                  "Medication"
+                ],
+                "nullable": false
+              },
+              "id": {
+                "type": "string",
+                "nullable": false
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "inactive",
+                  "entered-in-error"
+                ],
+                "description": "If a prescribed medication has been replaced or removed for a patient \n (eg, during titration), ensure that it is marked as inactive.\n",
+                "nullable": false
+              },
+              "code": {
+                "type": "object",
+                "properties": {
+                  "coding": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "system": {
+                          "type": "string",
+                          "enum": [
+                            "http://www.nlm.nih.gov/research/umls/rxnorm"
+                          ]
+                        },
+                        "code": {
+                          "type": "string"
+                        },
+                        "display": {
+                          "type": "string",
+                          "description": "Name of medicine",
+                          "nullable": false
+                        }
+                      },
+                      "required": [
+                        "display"
+                      ]
+                    },
+                    "nullable": false,
+                    "minItems": 1,
+                    "maxItems": 1
+                  }
+                },
+                "nullable": false,
+                "required": [
+                  "coding"
+                ]
+              }
+            },
+            "nullable": false,
+            "required": [
+              "resourceType",
+              "id",
+              "code",
+              "status"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "resourceType": {
+          "type": "string",
+          "enum": [
+            "MedicationRequest"
+          ],
+          "nullable": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "lastUpdated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Timestamp with millisecond precision."
+            }
+          },
+          "nullable": false,
+          "required": [
+            "lastUpdated",
+            "createdAt"
+          ]
+        },
+        "identifier": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "nullable": false,
+                "description": "ID of medication request"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "nullable": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "Patient ID"
+            }
+          },
+          "nullable": false,
+          "required": [
+            "identifier"
+          ]
+        },
+        "performer": {
+          "type": "object",
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "nullable": false,
+              "description": "Facility ID"
+            }
+          },
+          "nullable": false,
+          "required": [
+            "identifier"
+          ]
+        },
+        "medicationReference": {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "type": "string",
+              "pattern": "^#.*$",
+              "nullable": false,
+              "description": "The ID should be '#' followed by the ID of medication in the contained resource."
+            }
+          },
+          "required": [
+            "reference"
+          ],
+          "description": "This should reference the ID of contained medication resource."
+        },
+        "dispenseRequest": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "deprecated": true,
+          "description": "This is a deprecated field. It will be ignored. Do not include this in your payload.",
+          "properties": {
+            "expectedSupplyDuration": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "nullable": false
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "days"
+                  ],
+                  "nullable": false,
+                  "description": null
+                },
+                "system": {
+                  "type": "string",
+                  "enum": [
+                    "http://unitsofmeasure.org"
+                  ],
+                  "nullable": false
+                },
+                "code": {
+                  "type": "string",
+                  "enum": [
+                    "d"
+                  ],
+                  "nullable": false
+                }
+              },
+              "nullable": true,
+              "required": [
+                "value",
+                "unit",
+                "system",
+                "code"
+              ],
+              "deprecated": true
+            }
+          }
+        },
+        "dosageInstruction": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "timing": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "enum": [
+                      "QD",
+                      "BID",
+                      "TID",
+                      "QID"
+                    ],
+                    "nullable": false,
+                    "description": ""
+                  }
+                }
+              },
+              "doseAndRate": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "doseQuantity": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "nullable": false
+                        },
+                        "unit": {
+                          "type": "string",
+                          "nullable": false,
+                          "description": "Can be mg, ml or your unit of choice"
+                        },
+                        "system": {
+                          "type": "string",
+                          "enum": [
+                            "http://unitsofmeasure.org"
+                          ],
+                          "nullable": false
+                        },
+                        "code": {
+                          "type": "string",
+                          "nullable": false,
+                          "description": "Can be mg, ml or your unit of choice"
+                        }
+                      },
+                      "nullable": false,
+                      "required": [
+                        "value",
+                        "unit",
+                        "system",
+                        "code"
+                      ]
+                    }
+                  }
+                },
+                "maxItems": 1,
+                "minItems": 0,
+                "description": "Dosage in milligrams"
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Use only if dosage cannot be expressed in terms of the other fields."
+              }
+            }
+          },
+          "maxItems": 1,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "resourceType",
+        "meta",
+        "identifier",
+        "contained",
+        "medicationReference",
+        "subject",
+        "performer"
+      ]
+    }
+  },
+  "securityDefinitions": {
+    "import_auth": {
+      "type": "oauth2",
+      "flow": "application",
+      "tokenUrl": "/oauth/token",
+      "scopes": {
+        "write": "modify resources belonging to an organisation"
+      }
+    }
+  }
+}

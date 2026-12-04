@@ -1,0 +1,22 @@
+version: v1.0
+name: Sri Lanka Demo Deployment
+blocks:
+  - name: Deploy to Sri Lanka Demo
+    task:
+      secrets:
+        - name: sentry-release-auth-token
+        - name: argocd
+      jobs:
+        - name: Deploy to Sri Lanka Demo
+          commands:
+            - checkout
+            - script/argocd_deployment.sh $LK_STAGING_ARGOCD_ENDPOINT $ARGOCD_USERNAME $LK_STAGING_ARGOCD_PASSWORD $SEMAPHORE_GIT_SHA
+agent:
+  machine:
+    type: e2-standard-2
+    os_image: ubuntu2204
+promotions:
+  - name: Sri Lanka Production Deployment
+    pipeline_file: sri_lanka_production_deployment.yml
+    auto_promote:
+      when: (branch = 'master' AND result = 'passed') OR (tag =~ '^release-.*' AND result = 'passed')

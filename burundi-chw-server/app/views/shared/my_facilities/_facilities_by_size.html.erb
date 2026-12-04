@@ -1,0 +1,51 @@
+<div class="card card-margin-0">
+  <h2>
+    Facilities using <%= Rails.application.config.application_brand_name %>
+  </h2>
+  <section id="facilities-by-size">
+    <table class="table table-compact mb-0px mt-18px">
+      <colgroup>
+        <col>
+        <col class="table-divider w-120px">
+        <col class="table-divider w-120px">
+      </colgroup>
+      <thead>
+      <tr>
+        <th></th>
+        <th>
+          Total
+        </th>
+        <th>
+          Inactive
+        </th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="row-total">
+        <td>
+          All
+        </td>
+        <td class="text-right">
+          <%= number_with_delimiter(@facilities.count) %>
+        </td>
+        <td class="text-right">
+          <%= number_with_delimiter(@inactive_facilities.count) %>
+        </td>
+      </tr>
+      <% CountryConfig.current[:sorted_facility_sizes].each do |facility_size| %>
+        <tr>
+          <td>
+            <%= Facility.localized_facility_size(facility_size) %>
+          </td>
+          <td class="text-right">
+            <%= number_with_delimiter(@facility_counts_by_size[:total][facility_size].to_i) %>
+          </td>
+          <td class="text-right">
+            <%= number_with_delimiter(@facility_counts_by_size[:inactive][facility_size].to_i) %>
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </section>
+</div>
