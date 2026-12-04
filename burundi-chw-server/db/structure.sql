@@ -6675,7 +6675,8 @@ CREATE TABLE public.users (
     access_level character varying,
     teleconsultation_phone_number character varying,
     teleconsultation_isd_code character varying,
-    receive_approval_notifications boolean DEFAULT true NOT NULL
+    receive_approval_notifications boolean DEFAULT true NOT NULL,
+    burundi_programme_role character varying
 );
 
 
@@ -9301,6 +9302,427 @@ ALTER TABLE ONLY public.dr_rai_targets
 -- PostgreSQL database dump complete
 --
 
+--
+-- Burundi CHW programme tables (migration 20261204000001)
+--
+
+--
+--
+
+
+
+
+
+
+--
+-- Name: chw_assignments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.chw_assignments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    chw_user_id uuid NOT NULL,
+    community_area_id uuid NOT NULL,
+    supervising_facility_id uuid NOT NULL,
+    start_date date NOT NULL,
+    end_date date,
+    status character varying NOT NULL,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: chw_contacts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.chw_contacts (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    patient_id uuid NOT NULL,
+    chw_user_id uuid NOT NULL,
+    task_id uuid,
+    occurred_at timestamp without time zone NOT NULL,
+    contact_method character varying NOT NULL,
+    contact_outcome character varying NOT NULL,
+    systolic integer,
+    diastolic integer,
+    danger_signs character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    reported_medicine_availability character varying NOT NULL,
+    side_effect_concern boolean,
+    next_due_date date,
+    note character varying,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: chw_follow_up_tasks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.chw_follow_up_tasks (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    patient_id uuid NOT NULL,
+    chw_user_id uuid NOT NULL,
+    community_area_id uuid,
+    task_type character varying NOT NULL,
+    due_date date NOT NULL,
+    status character varying NOT NULL,
+    screening_episode_id uuid,
+    referral_id uuid,
+    completed_by_contact_id uuid,
+    reschedule_count integer DEFAULT 0 NOT NULL,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: chw_referral_status_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.chw_referral_status_events (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    chw_referral_id uuid NOT NULL,
+    from_status character varying,
+    to_status character varying NOT NULL,
+    actor_user_id uuid,
+    actor_role character varying NOT NULL,
+    occurred_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: chw_referrals; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.chw_referrals (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    patient_id uuid NOT NULL,
+    screening_episode_id uuid,
+    source_user_id uuid NOT NULL,
+    originating_area_id uuid,
+    destination_facility_id uuid NOT NULL,
+    priority character varying NOT NULL,
+    reason_codes character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    status character varying NOT NULL,
+    requested_at timestamp without time zone NOT NULL,
+    due_date date NOT NULL,
+    received_at timestamp without time zone,
+    acknowledged_at timestamp without time zone,
+    completed_at timestamp without time zone,
+    clinician_user_id uuid,
+    outcome_code character varying,
+    next_action_code character varying,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: community_areas; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.community_areas (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    name character varying NOT NULL,
+    province character varying,
+    commune character varying,
+    zone character varying,
+    colline character varying,
+    parent_area_id uuid,
+    active boolean DEFAULT true NOT NULL,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: patient_chw_assignments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.patient_chw_assignments (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    patient_id uuid NOT NULL,
+    chw_user_id uuid NOT NULL,
+    community_area_id uuid,
+    assigned_at timestamp without time zone NOT NULL,
+    status character varying NOT NULL,
+    end_reason character varying,
+    previous_assignment_id uuid,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: screening_episodes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.screening_episodes (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    patient_id uuid NOT NULL,
+    chw_user_id uuid NOT NULL,
+    community_area_id uuid,
+    supervising_facility_id uuid NOT NULL,
+    occurred_at timestamp without time zone NOT NULL,
+    location_type character varying NOT NULL,
+    consent_version character varying NOT NULL,
+    first_systolic integer NOT NULL,
+    first_diastolic integer NOT NULL,
+    second_systolic integer,
+    second_diastolic integer,
+    minutes_between_readings integer,
+    danger_signs character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    special_population character varying NOT NULL,
+    workflow_outcome character varying NOT NULL,
+    reason_codes character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    decision_rule_version character varying NOT NULL,
+    decision_rule_approved boolean NOT NULL,
+    referral_id uuid,
+    follow_up_task_id uuid,
+    device_created_at timestamp without time zone NOT NULL,
+    device_updated_at timestamp without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    deleted_at timestamp without time zone
+);
+
+
+--
+-- Name: chw_assignments chw_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.chw_assignments
+    ADD CONSTRAINT chw_assignments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: chw_contacts chw_contacts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.chw_contacts
+    ADD CONSTRAINT chw_contacts_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: chw_follow_up_tasks chw_follow_up_tasks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.chw_follow_up_tasks
+    ADD CONSTRAINT chw_follow_up_tasks_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: chw_referral_status_events chw_referral_status_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.chw_referral_status_events
+    ADD CONSTRAINT chw_referral_status_events_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: chw_referrals chw_referrals_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.chw_referrals
+    ADD CONSTRAINT chw_referrals_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: community_areas community_areas_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.community_areas
+    ADD CONSTRAINT community_areas_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: patient_chw_assignments patient_chw_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.patient_chw_assignments
+    ADD CONSTRAINT patient_chw_assignments_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: screening_episodes screening_episodes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.screening_episodes
+    ADD CONSTRAINT screening_episodes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: index_chw_assignments_on_chw_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_assignments_on_chw_user_id ON public.chw_assignments USING btree (chw_user_id);
+
+
+--
+-- Name: index_chw_assignments_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_assignments_on_updated_at ON public.chw_assignments USING btree (updated_at);
+
+
+--
+-- Name: index_chw_contacts_on_chw_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_contacts_on_chw_user_id ON public.chw_contacts USING btree (chw_user_id);
+
+
+--
+-- Name: index_chw_contacts_on_patient_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_contacts_on_patient_id ON public.chw_contacts USING btree (patient_id);
+
+
+--
+-- Name: index_chw_contacts_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_contacts_on_updated_at ON public.chw_contacts USING btree (updated_at);
+
+
+--
+-- Name: index_chw_follow_up_tasks_on_chw_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_follow_up_tasks_on_chw_user_id ON public.chw_follow_up_tasks USING btree (chw_user_id);
+
+
+--
+-- Name: index_chw_follow_up_tasks_on_patient_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_follow_up_tasks_on_patient_id ON public.chw_follow_up_tasks USING btree (patient_id);
+
+
+--
+-- Name: index_chw_follow_up_tasks_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_follow_up_tasks_on_updated_at ON public.chw_follow_up_tasks USING btree (updated_at);
+
+
+--
+-- Name: index_chw_referral_status_events_on_chw_referral_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_referral_status_events_on_chw_referral_id ON public.chw_referral_status_events USING btree (chw_referral_id);
+
+
+--
+-- Name: index_chw_referrals_on_destination_facility_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_referrals_on_destination_facility_id ON public.chw_referrals USING btree (destination_facility_id);
+
+
+--
+-- Name: index_chw_referrals_on_patient_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_referrals_on_patient_id ON public.chw_referrals USING btree (patient_id);
+
+
+--
+-- Name: index_chw_referrals_on_source_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_referrals_on_source_user_id ON public.chw_referrals USING btree (source_user_id);
+
+
+--
+-- Name: index_chw_referrals_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_chw_referrals_on_updated_at ON public.chw_referrals USING btree (updated_at);
+
+
+--
+-- Name: index_community_areas_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_community_areas_on_updated_at ON public.community_areas USING btree (updated_at);
+
+
+--
+-- Name: index_patient_chw_assignments_on_chw_user_id_and_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_patient_chw_assignments_on_chw_user_id_and_status ON public.patient_chw_assignments USING btree (chw_user_id, status);
+
+
+--
+-- Name: index_patient_chw_assignments_on_patient_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_patient_chw_assignments_on_patient_id ON public.patient_chw_assignments USING btree (patient_id);
+
+
+--
+-- Name: index_patient_chw_assignments_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_patient_chw_assignments_on_updated_at ON public.patient_chw_assignments USING btree (updated_at);
+
+
+--
+-- Name: index_screening_episodes_on_chw_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_screening_episodes_on_chw_user_id ON public.screening_episodes USING btree (chw_user_id);
+
+
+--
+-- Name: index_screening_episodes_on_patient_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_screening_episodes_on_patient_id ON public.screening_episodes USING btree (patient_id);
+
+
+--
+-- Name: index_screening_episodes_on_supervising_facility_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_screening_episodes_on_supervising_facility_id ON public.screening_episodes USING btree (supervising_facility_id);
+
+
+--
+-- Name: index_screening_episodes_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_screening_episodes_on_updated_at ON public.screening_episodes USING btree (updated_at);
+
+
+--
+--
+
+
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
@@ -9517,6 +9939,7 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20261008000000'),
 ('20261014000000'),
 ('20261026052127'),
-('20261102103717');
+('20261102103717'),
+('20261204000001');
 
 

@@ -14,6 +14,11 @@ class Api::V3::PrescriptionDrugsController < Api::V3::SyncController
   private
 
   def merge_if_valid(prescription_drug_params)
+    # Burundi: CHWs never write prescriptions; only clinic staff prescribe.
+    if current_user.burundi_chw?
+      return {errors_hash: {id: prescription_drug_params[:id], schema: ["CHW accounts may not write prescriptions"]}}
+    end
+
     validator = Api::V3::PrescriptionDrugPayloadValidator.new(prescription_drug_params)
     logger.debug "Prescription Drug had errors: #{validator.errors_hash}" if validator.invalid?
     if validator.check_invalid?

@@ -172,6 +172,23 @@ Rails.application.routes.draw do
         post "/lookup", to: "patients#lookup"
       end
 
+      # Burundi CHW programme API, version 1 (docs in burundi-chw-android/docs/burundi/).
+      namespace :burundi do
+        get "me", to: "me#show"
+        {
+          "screening_episodes" => "screening_episodes",
+          "referrals" => "chw_referrals",
+          "chw_follow_up_tasks" => "chw_follow_up_tasks",
+          "chw_contacts" => "chw_contacts",
+          "patient_chw_assignments" => "patient_chw_assignments"
+        }.each do |path, controller|
+          get "#{path}/sync", to: "#{controller}#sync_to_user"
+          post "#{path}/sync", to: "#{controller}#sync_from_user"
+        end
+        get "community_areas/sync", to: "community_areas#sync_to_user"
+        get "chw_assignments/sync", to: "chw_assignments#sync_to_user"
+      end
+
       scope :call_results do
         get "/sync", to: "call_results#sync_to_user"
         post "/sync", to: "call_results#sync_from_user"
