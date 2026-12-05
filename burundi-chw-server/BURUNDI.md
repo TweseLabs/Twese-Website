@@ -1,8 +1,8 @@
 # Burundi CHW server (fork of simple-server)
 
 This directory is upstream `simpledotorg/simple-server` at `f5323bee` (imported unmodified in its own
-commit) plus the Burundi CHW API. Contract: `../burundi-chw-android/docs/burundi/api-contract.md`.
-Synthetic data only; not production ready (see `../burundi-chw-android/docs/burundi/deployment-checklist.md`).
+commit) plus the Burundi CHW API. Contract: `docs/burundi/api-contract.md` in TweseLabs/Twese-Labs-App (the Android app).
+Synthetic data only; not production ready (see `docs/burundi/deployment-checklist.md` in TweseLabs/Twese-Labs-App).
 
 ## What was added
 
@@ -61,7 +61,7 @@ psql -h localhost -U <user> -f db/structure.sql simple-server_test_e2e
 TEST_ENV_NUMBER=_e2e RAILS_ENV=test bin/rails runner script/burundi_e2e_seed.rb > /tmp/e2e.json
 TEST_ENV_NUMBER=_e2e RAILS_ENV=test bin/rails server -b 127.0.0.1 -p 3100
 
-# in ../burundi-chw-android
+# in a checkout of TweseLabs/Twese-Labs-App
 ./gradlew :app:testQaDebugUnitTest --tests "*ChwReferralServerSyncE2ETest" \
   -PburundiE2eConfig=/tmp/e2e.json -PburundiE2eBaseUrl=http://127.0.0.1:3100/api/
 ```
