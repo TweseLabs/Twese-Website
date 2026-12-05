@@ -1,5 +1,0 @@
-:concurrency: 2
-:queues:
-  - [high, 3]
-  - [default, 2]
-  - [low, 1]
